@@ -1,118 +1,146 @@
-# School Environment Presentation 🌿
+# 🌿 School Environment Presentation
 
-An interactive, Arabic RTL classroom presentation exploring the school environment, pollution, environmental responsibility, and a plastic recycling initiative.
+### Protecting Our School Environment, Building a Better Future
 
-The project is built with **vanilla HTML, CSS, and JavaScript**, featuring a cinematic 3D Earth experience on the cover and a structured 18-slide educational presentation.
+<p align="center">
+  <img src="./assets/img/school-logo.png" width="110" alt="School Environment Logo">
+</p>
 
-## ✨ Project Overview
+<p align="center">
+  <strong>An Interactive Educational Presentation About Environmental Awareness and Responsibility.</strong>
+</p>
 
-| Feature | Details |
+<p align="center">
+  🌍 Environment · ♻️ Recycling · 🌱 Sustainability · 🏫 Education
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Project-School%20Environment-10b981?style=for-the-badge" alt="Project">
+  <img src="https://img.shields.io/badge/Slides-18-059669?style=for-the-badge" alt="18 Slides">
+  <img src="https://img.shields.io/badge/Language-Arabic-16a34a?style=for-the-badge" alt="Arabic">
+  <img src="https://img.shields.io/badge/Layout-RTL-0d9488?style=for-the-badge" alt="RTL">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-Structure-orange?style=for-the-badge&logo=html5" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-Design-blue?style=for-the-badge&logo=css3" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-ES%20Modules-yellow?style=for-the-badge&logo=javascript" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Three.js-3D%20Experience-black?style=for-the-badge&logo=threedotjs" alt="Three.js">
+  <img src="https://img.shields.io/badge/Dependencies-No%20Runtime%20Dependencies-22c55e?style=for-the-badge" alt="No Runtime Dependencies">
+</p>
+
+<p align="center">
+  <a href="https://github.com/Yassir050/School-Environment-Presentation">
+    <strong>📂 Source Code</strong>
+  </a>
+  &nbsp; • &nbsp;
+  <a href="https://github.com/Yassir050/School-Environment-Presentation/issues">
+    <strong>🐛 Report an Issue</strong>
+  </a>
+</p>
+
+---
+
+## 🌱 About the Project
+
+**School Environment Presentation** is an interactive educational project designed to raise awareness about the importance of protecting the school environment and its surroundings.
+
+Through an engaging 18-slide Arabic presentation, the project explores environmental challenges, different forms of pollution, responsible behavior, and practical ways to contribute to a cleaner and healthier school environment.
+
+It combines educational storytelling, interactive classroom activities, modern visual design, and a Three.js-powered 3D cover experience.
+
+### 🎯 Project Mission
+
+To encourage students to understand their environmental responsibilities, recognize the impact of pollution, and actively participate in protecting their school surroundings.
+
+## ✨ Key Features
+
+| Feature | Description |
 |---|---|
-| Language | Arabic |
-| Layout | Right-to-left (RTL) |
-| Slides | 18 |
-| Activities | Slides 6, 8, 12, and 16 |
-| Closing slide | Slide 18 |
-| Navigation | On-screen controls only |
-| 3D experience | Three.js on the cover only |
-| Architecture | Vanilla HTML, CSS, and JavaScript |
+| 🌍 3D Earth Cover | Immersive Three.js experience on the opening slide |
+| 📚 18 Educational Slides | Structured educational content in Arabic |
+| ♻️ Interactive Activities | Classroom activities on slides 6, 8, 12, and 16 |
+| 🎨 Dark Forest Design | Modern visual identity inspired by nature |
+| 🧊 Glass-Inspired UI | Refined interface elements and visual styling |
+| 🇲🇦 Arabic RTL Interface | Fully Arabic, right-to-left presentation |
+| 🖼️ Local Visual Assets | Locally stored images, icons, and fonts |
+| 📱 Responsive Layout | Adapted to desktop and mobile screen sizes |
+| 🧭 Slide Navigation | On-screen navigation controls |
+| 📜 Independent Scrolling | Long slides scroll independently of the navigation bar |
+| ⚡ Lightweight Architecture | Native web technologies without a frontend framework |
 
-### Presentation Features
+## ♻️ Educational Content
 
-- An immersive cover featuring a Three.js 3D Earth scene.
-- Structured educational content across 18 slides.
-- Interactive classroom activities and exercises.
-- Arabic typography using locally hosted fonts.
-- Responsive layouts for desktop and mobile screens.
-- A dedicated navigation bar below the presentation area.
-- Independent slide scrolling when content exceeds the available height.
-- No automatic slide transitions or playback.
+The presentation covers several important environmental topics:
+
+1. **Introduction** — Understanding the school environment and its importance.
+2. **Environmental Awareness** — Recognizing our responsibility toward our surroundings.
+3. **Pollution** — Exploring different types and their effects.
+4. **School Cleanliness** — Understanding the importance of a clean educational space.
+5. **Environmental Protection** — Discovering responsible habits and positive actions.
+6. **Recycling** — Learning about waste separation and material reuse.
+7. **Environmental Activities** — Applying knowledge through interactive classroom exercises.
+8. **Conclusion** — Encouraging sustainable habits and collective responsibility.
+
+*The educational material is distributed across 18 presentation slides.*
+
+## 🎮 Interactive Activities
+
+The presentation includes four dedicated activity slides:
+
+| Slide | Activity |
+|---|---|
+| 6 | Interactive classroom activity |
+| 8 | Interactive educational quiz |
+| 12 | Interactive recycling activity |
+| 16 | Interactive true-or-false activity |
+
+These activities are designed to reinforce the educational content and encourage student participation.
 
 ## 🛠️ Technology Stack
 
 | Technology | Purpose |
 |---|---|
 | HTML5 | Presentation structure |
-| CSS3 | Layout, styling, and responsive design |
+| CSS3 | Visual design, layouts, and responsive styling |
 | JavaScript ES Modules | Application logic and interactions |
 | Three.js 0.187.0 | 3D Earth cover experience |
-| Node.js | Running the test suite |
+| Cairo | Arabic typography |
+| Reem Kufi | Arabic display typography |
+| Node.js | Unit testing environment |
+| Playwright | Separate browser-check infrastructure |
 
-**No build step, frontend framework, or runtime npm dependencies are required.**
+The project uses native HTML, CSS, and JavaScript without a frontend framework, build system, or runtime npm dependencies.
 
-Three.js is included locally in `vendor/three/` under its MIT license. It is loaded only on the cover slide. Slides 2–18 use static images and do not initialize 3D scenes.
+Three.js is included locally under `vendor/three/` and is used only on the cover slide.
 
-Fonts and images are stored locally. The presentation makes no external network requests during playback.
+## 🧊 3D Cover Experience
 
-## 🚀 Getting Started
+The opening slide features a Three.js-powered 3D Earth experience.
 
-### Requirements
+The 3D scene is intentionally limited to the cover slide to keep the remaining educational slides focused on their content and static visual assets.
 
-- Python 3
-- A modern web browser
+- Three.js version: `0.187.0`
+- Distribution: Locally hosted
+- License: MIT
+- Location: `vendor/three/`
 
-Node.js 20 or newer is additionally required to run the unit tests.
+Slides 2–18 do not initialize 3D scenes.
 
-### Run Locally
+## 🎨 Design Philosophy
 
-The project uses JavaScript ES modules, which do not work correctly when opened directly through `file://`.
+The visual identity is inspired by natural environments and modern interface design.
 
-Start a local HTTP server from the project root:
+### Design Direction
 
-```bash
-python -m http.server 8000
-```
+- **Dark Forest:** Deep, nature-inspired visual atmosphere.
+- **Emerald Accents:** Green tones associated with sustainability.
+- **Glass-Inspired Components:** Subtle transparency and layered surfaces.
+- **Arabic Typography:** Local Cairo and Reem Kufi fonts.
+- **Visual Consistency:** Consistent components and spacing across slides.
+- **Responsive Experience:** Layout adaptation for different screen sizes.
 
-Open the following address in your browser:
-
-```text
-http://localhost:8000
-```
-
-## 🧪 Testing
-
-### Unit Tests
-
-Run the unit test suite using:
-
-```bash
-npm test
-```
-
-This executes the tests using Node.js `node:test` and covers the files in `tests/unit/`.
-
-**Requirements:** Node.js 20 or newer.
-
-The unit test command does not launch a browser.
-
-### Browser Checks
-
-Browser checks are maintained separately and require Playwright with Chromium.
-
-```bash
-PLAYWRIGHT_MODULE=<path-or-package-name> \
-COVER_BASELINE_DIR=<path-to-approved-baseline> \
-node tests/browser/run-browser-checks.mjs
-```
-
-The browser checks cover:
-
-- Rendering of all displayable text.
-- Introduction content on slide 2.
-- Activity answer visibility and scoring.
-- Correct, incorrect, and mixed-answer scenarios.
-- Repeated answer checking.
-- Navigation behavior and keyboard inactivity.
-- Responsive layouts at 1280, 1366, 1440, 1920, and 390 pixels.
-- Cover computed styles and masked screenshots.
-- WebGL-disabled behavior.
-- Reduced-motion preferences.
-- Browser console errors.
-- Failed and external network requests.
-
-**Cover baseline:** `COVER_BASELINE_DIR` must point to a directory containing `baseline.json` and the corresponding `cover-<width>.png` reference images, captured from the approved version. Without this baseline, the cover comparison cannot be completed.
-
-## 📁 Project Structure
+## 📂 Project Structure
 
 ```text
 School-Environment/
@@ -164,53 +192,117 @@ School-Environment/
     └── three/
 ```
 
-### Core Directories
+## 🏗️ Application Architecture
 
-| Directory | Responsibility |
+The project follows a modular architecture based on native JavaScript ES modules.
+
+| File / Directory | Responsibility |
 |---|---|
-| `assets/` | Local images, fonts, icons, and asset sources |
-| `content/` | Arabic slide content and interface strings |
-| `css/` | Design tokens, typography, layouts, and component styles |
-| `design/` | Design documentation |
+| `index.html` | Application shell and navigation interface |
+| `js/main.js` | Application entry point and slide rendering |
+| `js/config.js` | Presentation configuration |
+| `js/core/` | State management, routing, and content validation |
+| `js/ui/` | Slide rendering and structured content components |
 | `js/activities/` | Activity state and rendering |
-| `js/core/` | Application state, routing, and content validation |
-| `js/scenes/` | Three.js scene definitions and lifecycle |
-| `js/ui/` | Slide rendering and content components |
-| `tests/` | Unit tests, browser checks, and protected-file fixtures |
-| `vendor/three/` | Locally hosted Three.js distribution |
+| `js/scenes/` | Three.js scene construction and lifecycle |
+| `content/` | Arabic slide content and interface strings |
+| `css/` | Design tokens, typography, layouts, and styling |
+| `tests/` | Unit tests and browser-check infrastructure |
+| `vendor/` | Locally hosted third-party libraries |
 
-## 🧩 Application Architecture
+### Content Validation
 
-The application uses native JavaScript ES modules without a framework.
+The presentation uses a structured content-rendering contract.
 
-- **`index.html`** — Application shell and navigation interface.
-- **`js/main.js`** — Entry point, content loading, slide rendering, and URL hash synchronization.
-- **`js/config.js`** — Slide count and content file locations.
-- **`js/core/content.js`** — Content validation and renderable-content contract.
-- **`js/core/state.js`** — Application state.
-- **`js/core/router.js`** — Navigation and routing.
-- **`js/ui/slide-view.js`** — Slide rendering.
-- **`js/ui/content-blocks.js`** — Structured content rendering.
-- **`js/activities/answer-state.js`** — Pure activity answer-state logic.
-- **`js/activities/answer-view.js`** — Interactive answer activity rendering.
-- **`js/activities/discussion-view.js`** — Discussion activity rendering.
-- **`js/scenes/`** — Scene mapping, construction, and lifecycle management.
-
-## 📝 Content Rules
-
-The project uses a structured content system to ensure that every displayable text value has a corresponding renderer.
-
-- All slide content is stored in `content/slides.ar.json`.
+- Slide content is stored in `content/slides.ar.json`.
 - Interface strings are stored in `content/strings.ar.json`.
-- `js/core/content.js` defines the renderer contract for content paths.
-- Loading fails with a clear error if a new displayable text field does not have a registered renderer.
-- Technical fields are not displayed as presentation text.
+- `js/core/content.js` defines which content fields can be rendered.
+- Loading fails with a clear error when a new displayable text field has no registered renderer.
+- Technical fields such as `id`, `type`, `number`, `image`, `role`, and `answerKey` are not displayed as presentation text.
 
-Technical fields include:
+## 🚀 Getting Started
 
-`id`, `type`, `number`, `image`, `role`, and `answerKey`.
+### Requirements
 
-## 📦 Dependencies and Licenses
+- Python 3
+- A modern web browser
+- Node.js 20 or newer for unit tests
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Yassir050/School-Environment-Presentation.git
+```
+
+### 2. Open the Project Directory
+
+```bash
+cd School-Environment-Presentation
+```
+
+### 3. Start a Local Server
+
+Run the following command from the project root:
+
+```bash
+python -m http.server 8000
+```
+
+### 4. Open the Presentation
+
+Visit:
+
+```text
+http://localhost:8000
+```
+
+**Important:** The project uses JavaScript ES modules, which require an HTTP server rather than direct `file://` access.
+
+## 🧪 Testing
+
+The project includes a Node.js unit test suite and a separate Playwright browser-check suite.
+
+### Unit Tests
+
+Run:
+
+```bash
+npm test
+```
+
+The unit tests use Node.js `node:test` and cover the files in `tests/unit/`.
+
+**Requirement:** Node.js 20 or newer.
+
+### Browser Checks
+
+Browser checks require Playwright with Chromium and an approved cover baseline.
+
+```bash
+PLAYWRIGHT_MODULE=<path-or-package-name> \
+COVER_BASELINE_DIR=<path-to-approved-baseline> \
+node tests/browser/run-browser-checks.mjs
+```
+
+The browser-check suite covers:
+
+- Displayable text rendering.
+- Slide content and structure.
+- Activity answer visibility and scoring.
+- Correct, incorrect, and mixed-answer scenarios.
+- Navigation behavior.
+- Responsive layouts at 1280, 1366, 1440, 1920, and 390 pixels.
+- Cover styling and screenshot comparison.
+- WebGL-disabled behavior.
+- Reduced-motion preferences.
+- Browser console errors.
+- Failed and external network requests.
+
+**Cover baseline:** The directory must contain `baseline.json` and the corresponding `cover-<width>.png` reference images from the approved version.
+
+Browser checks are separate from `npm test` and are not executed by that command.
+
+## 📦 Dependencies & Licenses
 
 The project has no npm runtime dependencies.
 
@@ -220,11 +312,11 @@ The project has no npm runtime dependencies.
 | Cairo | Variable font | SIL Open Font License 1.1 | `assets/fonts/` |
 | Reem Kufi | Variable font | SIL Open Font License 1.1 | `assets/fonts/` |
 
-Third-party asset references and sources are documented in `assets/SOURCES.md`.
+Third-party asset sources are documented in `assets/SOURCES.md`.
 
-## 🚫 Scope and Limitations
+## 🚫 Scope & Limitations
 
-The following features are intentionally not included:
+The following features are not included:
 
 - Presenter Panel and presenter notes.
 - Sound and audio controls.
@@ -232,10 +324,12 @@ The following features are intentionally not included:
 - Projector Mode.
 - Automatic slide advancement.
 - Keyboard shortcuts.
-- Service worker and PWA installation.
+- Service Worker and PWA installation.
 - Offline infrastructure.
 
-The arrow keys, Space, Home, End, O, H, F, and M keys do not control the presentation.
+The presentation advances only through its on-screen navigation controls.
+
+Keyboard shortcuts such as Arrow Keys, Space, Home, End, O, H, F, and M do not control the presentation.
 
 ## 🌐 Deployment
 
@@ -243,10 +337,42 @@ The arrow keys, Space, Home, End, O, H, F, and M keys do not control the present
 
 Deployment has not yet been configured. The project is intended to undergo local testing and approval before publication.
 
+## 🎯 Project Goals
+
+- Promote environmental awareness among students.
+- Explain the impact of pollution on school surroundings.
+- Encourage cleanliness and responsible behavior.
+- Introduce recycling and waste separation.
+- Support interactive classroom learning.
+- Inspire students to contribute to a healthier school environment.
+
+## 🔮 Future Development
+
+Potential areas for future improvement:
+
+- Additional interactive educational activities.
+- Enhanced presentation animations.
+- Further visual and responsive refinements.
+- Expanded accessibility improvements.
+- More comprehensive browser testing.
+- Additional educational visualizations.
+
+## 👨‍💻 Author
+
+**Yassir Boughaba**
+
+Student · Technology Enthusiast
+
+Interested in programming, artificial intelligence, modern web technologies, and digital experiences.
+
+GitHub: [@Yassir050](https://github.com/Yassir050)
+
 ---
 
 <p align="center">
-  **School Environment Presentation** 🌱
+  <strong>🌿 Protect Our Environment. Inspire Change. Build a Better Future.</strong>
+</p>
 
-  An educational experience promoting environmental awareness and responsibility.
+<p align="center">
+  Made with 💚 for education and environmental awareness.
 </p>
