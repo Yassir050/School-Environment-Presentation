@@ -362,6 +362,7 @@ Potential areas for future improvement:
 **Yassir Boughaba**
 
 Student · Technology Enthusiast
+1337
 
 Interested in programming, artificial intelligence, modern web technologies, and digital experiences.
 
@@ -376,3 +377,17 @@ GitHub: [@Yassir050](https://github.com/Yassir050)
 <p align="center">
   Made with 💚 for education and environmental awareness.
 </p>
+---
+
+<p align="center">
+  <img src="./assets/icons/favicon.svg" width="76" height="76" alt="School Environment Project Logo">
+</p>
+
+<p align="center">
+  <strong>🌿 Protect Our Environment. Inspire Change. Build a Better Future.</strong>
+</p>
+
+<p align="center">
+  <sub>School Environment Presentation · Made with 💚 for education and environmental awareness.</sub>
+</p>
+
