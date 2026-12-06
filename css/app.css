@@ -1955,3 +1955,127 @@ body:not(.is-cover) .stage::before {
     background: rgba(6, 30, 22, 0.96);
   }
 }
+
+
+/* ========================================
+   LIQUID GLASS — MISSING SLIDE CARDS
+   Slides: 2, 3, 13, 14, 15, 18
+   ======================================== */
+
+/* Target only the missing content containers */
+.stage:has(> [data-slide-id="slide-02"]) .content-section,
+
+.stage:has(> [data-slide-id="slide-03"]) .content-term,
+
+.stage:has(> [data-slide-id="slide-13"]) .slide__text,
+
+.stage:has(> [data-slide-id="slide-14"]) .content-step,
+
+.stage:has(> [data-slide-id="slide-15"]) :is(.content-goals, .content-role),
+
+.stage:has(> [data-slide-id="slide-18"]) .slide__text {
+  position: relative;
+  isolation: isolate;
+
+  padding: var(--space-6);
+
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--glass-radius);
+
+  background:
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.09) 0%,
+      rgba(255, 255, 255, 0.03) 38%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 80% 50% at 10% 100%,
+      var(--glass-lime-light),
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      var(--glass-emerald-fill),
+      var(--glass-forest-fill)
+    );
+
+  backdrop-filter: blur(var(--glass-blur)) saturate(165%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(165%);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.24),
+    0 0 0 1px rgba(120, 255, 180, 0.06),
+    0 12px 36px rgba(0, 0, 0, 0.28);
+
+  transition:
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+/* Consistent spacing between cards */
+.stage:has(> [data-slide-id="slide-02"]) .content-sections,
+.stage:has(> [data-slide-id="slide-03"]) .content-terms,
+.stage:has(> [data-slide-id="slide-14"]) .content-steps {
+  gap: var(--space-4);
+}
+
+/* Preserve ordered-list numbering */
+.stage:has(> [data-slide-id="slide-14"]) .content-step {
+  padding-inline-start: var(--space-6);
+}
+
+/* Slide 15: keep both columns aligned */
+.stage:has(> [data-slide-id="slide-15"]) .content-columns {
+  align-items: stretch;
+}
+
+.stage:has(> [data-slide-id="slide-15"]) :is(.content-goals, .content-role) {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding-inline-start: var(--space-8);
+}
+
+/* Subtle hover refinement */
+@media (hover: hover) {
+  .stage:has(> [data-slide-id="slide-02"]) .content-section:hover,
+  .stage:has(> [data-slide-id="slide-03"]) .content-term:hover,
+  .stage:has(> [data-slide-id="slide-13"]) .slide__text:hover,
+  .stage:has(> [data-slide-id="slide-14"]) .content-step:hover,
+  .stage:has(> [data-slide-id="slide-15"]) :is(.content-goals, .content-role):hover,
+  .stage:has(> [data-slide-id="slide-18"]) .slide__text:hover {
+    border-color: var(--glass-edge-hot);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.40),
+      0 0 28px rgba(25, 200, 120, 0.14),
+      0 18px 42px rgba(0, 0, 0, 0.34);
+  }
+}
+
+/* Accessibility: reduced transparency */
+@media (prefers-reduced-transparency: reduce) {
+  .stage:has(> [data-slide-id="slide-02"]) .content-section,
+  .stage:has(> [data-slide-id="slide-03"]) .content-term,
+  .stage:has(> [data-slide-id="slide-13"]) .slide__text,
+  .stage:has(> [data-slide-id="slide-14"]) .content-step,
+  .stage:has(> [data-slide-id="slide-15"]) :is(.content-goals, .content-role),
+  .stage:has(> [data-slide-id="slide-18"]) .slide__text {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--glass-forest-fill);
+  }
+}
+
+/* Accessibility: reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .stage:has(> [data-slide-id="slide-02"]) .content-section,
+  .stage:has(> [data-slide-id="slide-03"]) .content-term,
+  .stage:has(> [data-slide-id="slide-13"]) .slide__text,
+  .stage:has(> [data-slide-id="slide-14"]) .content-step,
+  .stage:has(> [data-slide-id="slide-15"]) :is(.content-goals, .content-role),
+  .stage:has(> [data-slide-id="slide-18"]) .slide__text {
+    transition: none;
+  }
+}
