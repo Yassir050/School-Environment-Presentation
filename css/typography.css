@@ -1,0 +1,124 @@
+
+/* ========================================
+   SCHOOL-ENVIRONMENT — TYPOGRAPHY
+   Arabic typography system
+   Refined sizing — Dark Forest
+   ======================================== */
+
+/* Text colors */
+:root {
+  --type-color: var(--color-text);
+  --type-color-muted: var(--color-text-muted);
+}
+
+/* Display — Keep cover typography unchanged */
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--t-display);
+  line-height: var(--lh-display);
+  color: var(--type-color);
+  text-wrap: balance;
+}
+
+/* Heading 1 */
+.t-h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(30px, 3vw, 48px);
+  line-height: 1.25;
+  color: var(--type-color);
+  text-wrap: balance;
+}
+
+/* Heading 2 */
+.t-h2 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(23px, 2vw, 34px);
+  line-height: 1.4;
+  color: var(--type-color);
+  text-wrap: balance;
+}
+
+/* Quotations */
+.t-quote {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(23px, 2vw, 34px);
+  line-height: 1.45;
+  color: var(--type-color);
+  text-wrap: balance;
+}
+
+/* Body text */
+.t-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(17px, 1.25vw, 21px);
+  line-height: 1.8;
+  color: var(--type-color);
+  max-inline-size: 70ch;
+  text-align: start;
+  text-wrap: pretty;
+}
+
+/* Interface labels and buttons */
+.t-ui {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(14px, 1vw, 17px);
+  line-height: 1.5;
+  color: var(--type-color);
+}
+
+/* Secondary text */
+.t-muted {
+  color: var(--type-color-muted);
+}
+
+/* Numerals */
+.t-number {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Arabic text direction */
+[dir="rtl"] .t-display,
+[dir="rtl"] .t-h1,
+[dir="rtl"] .t-h2,
+[dir="rtl"] .t-quote,
+[dir="rtl"] .t-body,
+[dir="rtl"] .t-ui {
+  text-align: right;
+}
+
+/* Mobile typography */
+@media (max-width: 767px) {
+  .t-h1 {
+    font-size: 28px;
+  }
+
+  .t-h2,
+  .t-quote {
+    font-size: 22px;
+  }
+
+  .t-body {
+    font-size: 16px;
+  }
+
+  .t-ui {
+    font-size: 14px;
+  }
+}
+
+/* Slide reading sizes (approved, Dark Forest).
+   Scoped to slides: the cover (.cover) and the navigation (outside .slide) keep their own sizes.
+   Content text never falls below 18px, so the mobile 14px and 16px values above do not apply inside slides. */
+.slide:not(.cover) .t-body {
+  font-size: clamp(18px, 1.4vw, 24px);
+}
+
+.slide:not(.cover) .t-ui {
+  font-size: clamp(18px, 1.2vw, 22px);
+}

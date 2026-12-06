@@ -1,0 +1,246 @@
+
+/* =========================================
+   SCHOOL ENVIRONMENT — DESIGN SYSTEM
+   Theme: Dark Forest / Soft Liquid Glass
+========================================= */
+
+/* 1. Design Tokens */
+:root {
+  color-scheme: dark;
+
+  /* Colors */
+  --cover-deep: #061A13;
+  --cover-forest: #0B3022;
+  --cover-emerald: #087A45;
+  --cover-glow: #19C878;
+  --cover-sage: #A7D8B5;
+  --cover-white: #F6F8F4;
+
+  --bg-primary: #061A13;
+  --bg-secondary: #0B3022;
+  --text-primary: #F6F8F4;
+  --text-secondary: #A7D8B5;
+
+  /* Glass */
+  --glass-bg: rgba(255, 255, 255, 0.055);
+  --glass-border: rgba(167, 216, 181, 0.16);
+  --glass-blur: 18px;
+
+  /* Shadows */
+  --shadow-soft: 0 12px 40px rgba(0, 0, 0, 0.22);
+  --shadow-glow: 0 0 35px rgba(25, 200, 120, 0.15);
+
+  /* Radius */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-full: 999px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Motion */
+  --transition-fast: 180ms ease;
+  --transition-normal: 350ms ease;
+  --transition-smooth: 600ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --content-width: 1440px;
+  --page-padding: clamp(20px, 5vw, 80px);
+}
+
+/* 2. Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: "Tajawal", sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--cover-glow);
+  outline-offset: 4px;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+/* 3. Main Application */
+#app {
+  min-height: 100vh;
+  width: 100%;
+}
+
+#stage {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+/* 4. Glass Surface */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+/* 5. Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    background var(--transition-normal),
+    border-color var(--transition-normal);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: linear-gradient(
+    135deg,
+    var(--cover-emerald),
+    var(--cover-glow)
+  );
+  color: #04150D;
+  font-weight: 800;
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-secondary {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  color: var(--text-primary);
+}
+
+
+/* 6. Slide Base */
+.slide {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: var(--page-padding);
+  overflow: hidden;
+}
+
+/* Cinematic Dark Forest — Slides 2–18 */
+#stage > .slide:not(.cover) {
+  background:
+    radial-gradient(
+      ellipse 48% 42% at 78% 18%,
+      rgba(25, 200, 120, 0.16),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 55% 48% at 12% 88%,
+      rgba(8, 122, 69, 0.22),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 35% 35% at 48% 50%,
+      rgba(11, 48, 34, 0.38),
+      transparent 85%
+    ),
+    linear-gradient(
+      135deg,
+      #061A13 0%,
+      #0B3022 52%,
+      #061A13 100%
+    );
+
+  background-attachment: fixed;
+}
+
+
+/* 7. Typography */
+.t-display {
+  font-family: "IBM Plex Sans Arabic", "Tajawal", sans-serif;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.t-body {
+  font-family: "Tajawal", sans-serif;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+/* 8. Responsive */
+@media (max-width: 768px) {
+  :root {
+    --page-padding: 20px;
+  }
+
+  .slide {
+    padding: var(--page-padding);
+  }
+
+  .btn {
+    min-height: 44px;
+    padding: 10px 18px;
+  }
+}
+
+/* 9. Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-labelledby="title desc">
+  <title id="title">كرة أرضية</title><desc id="desc">رسم توضيحي للأرض مع القارات والمحيطات والسحب وهالة خضراء.</desc>
+  <defs>
+    <radialGradient id="ocean" cx="34%" cy="28%" r="72%"><stop offset="0" stop-color="#42a4b7"/><stop offset=".48" stop-color="#116b88"/><stop offset="1" stop-color="#062e4b"/></radialGradient>
+    <linearGradient id="land" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#c0d98d"/><stop offset=".55" stop-color="#4e9c65"/><stop offset="1" stop-color="#246849"/></linearGradient>
+    <radialGradient id="atmosphere"><stop offset=".78" stop-color="#19c878" stop-opacity="0"/><stop offset=".93" stop-color="#19c878" stop-opacity=".22"/><stop offset="1" stop-color="#8de8b7" stop-opacity=".62"/></radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+    <clipPath id="globe"><circle cx="320" cy="320" r="226"/></clipPath>
+  </defs>
+  <circle cx="320" cy="320" r="258" fill="#19c878" opacity=".12" filter="url(#glow)"/>
+  <g clip-path="url(#globe)">
+    <circle cx="320" cy="320" r="226" fill="url(#ocean)"/>
+    <g fill="url(#land)" stroke="#b6d48a" stroke-opacity=".22" stroke-width="3">
+      <path d="M112 210 145 166 196 142 244 154 273 185 264 222 239 243 232 282 206 311 178 291 159 255 128 248Z"/>
+      <path d="m230 326 39 16 30 53-13 67-29 75-31-38-16-65Z"/>
+      <path d="m292 150 42-22 50 10 38 32 49 8 25 36-24 36-50 4-25 33-41-10-27-34-38-7-22-38Z"/>
+      <path d="m367 290 51 4 36 43-8 67-37 71-36-45-22-72Z"/>
+      <path d="m448 180 50-28 74 20 45 44-20 48-58 18-45-20-37 13-35-43Z"/>
+      <path d="m512 390 43-14 38 25-18 42-45 7-31-27Z"/>
+      <path d="m290 108 23-15 24 18-11 23-25-5Z"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-linecap="round" opacity=".5">
+      <path d="M128 225q55-36 106-8t94 0" stroke-width="10"/>
+      <path d="M300 300q72-24 126 8t97-4" stroke-width="8"/>
+      <path d="M174 390q64-28 117 3" stroke-width="7"/>
+    </g>
+    <path d="M94 288q130-130 355-70" fill="none" stroke="#fff" stroke-width="18" opacity=".09"/>
+  </g>
+  <circle cx="320" cy="320" r="226" fill="url(#atmosphere)"/>
+  <circle cx="320" cy="320" r="229" fill="none" stroke="#a7d8b5" stroke-opacity=".38" stroke-width="3"/>
+  <g fill="#78c98a" stroke="#a7d8b5" stroke-width="2" opacity=".95">
+    <path d="M100 190q-40-56 9-92 28 51-9 92Z"/><path d="M101 190q48-48 80-19-27 42-80 19Z"/>
+    <path d="M523 430q-18-60 36-80 10 53-36 80Z"/><path d="M523 430q57-30 78 8-43 29-78-8Z"/>
+  </g>
+</svg>
