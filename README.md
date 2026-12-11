@@ -1,88 +1,173 @@
-# 🌱 School Environment Presentation
+# 🌍 School Environment
+### An Interactive Environmental Awareness Presentation
 
-An interactive, Arabic RTL classroom presentation exploring the school environment, environmental pollution, and the importance of plastic recycling.
+<p align="center">
+  <img src="assets/img/slide-14/slide-14-stage-4-products.webp" alt="Recycled plastic products — School Environment Presentation" width="760">
+</p>
 
-The project combines a clean presentation interface, structured educational content, interactive classroom activities, and a dedicated plastic recycling process.
+<p align="center">
+  <strong>Understand Our Environment. Reduce Pollution. Build a Sustainable Future.</strong>
+</p>
 
-## ✨ Overview
+<p align="center">
+  🌱 Environmental Awareness &nbsp;·&nbsp;
+  ♻️ Plastic Recycling &nbsp;·&nbsp;
+  🏫 Education &nbsp;·&nbsp;
+  💡 Interactive Learning
+</p>
 
-- **Language:** Arabic (RTL).
-- **Slides:** 18.
-- **Presentation format:** Interactive, browser-based slideshow.
-- **Navigation:** On-screen navigation controls.
-- **Content:** Environmental awareness, pollution, recycling, and classroom activities.
-- **Technology:** Vanilla HTML, CSS, and JavaScript.
+<p align="center">
+  <img src="https://img.shields.io/badge/Project-School%20Environment-2E8B57?style=for-the-badge&logo=leaf&logoColor=white" alt="School Environment">
+  <img src="https://img.shields.io/badge/Slides-18-168AAD?style=for-the-badge" alt="18 Slides">
+  <img src="https://img.shields.io/badge/Language-Arabic%20RTL-6A994E?style=for-the-badge" alt="Arabic RTL">
+  <img src="https://img.shields.io/badge/Status-Active-3A86FF?style=for-the-badge" alt="Active Project">
+</p>
 
-### Presentation Structure
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-Structure-E34F26?style=flat&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-Design-1572B6?style=flat&logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E?style=flat&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Three.js-3D%20Experience-black?style=flat&logo=threedotjs&logoColor=white" alt="Three.js">
+  <img src="https://img.shields.io/badge/Node.js-Testing-339933?style=flat&logo=nodedotjs&logoColor=white" alt="Node.js">
+</p>
 
-- **Slides 1–5:** Introduction to the school environment and environmental topics.
-- **Slide 6:** Interactive classroom activity.
-- **Slides 7–11:** Environmental awareness and related topics.
-- **Slide 12:** Interactive classroom activity.
-- **Slides 13–15:** Plastic recycling initiative and process.
-- **Slide 16:** Interactive classroom activity.
-- **Slides 17–18:** Final content and closing slide.
+<p align="center">
+  <a href="https://github.com/Yassir050/School-Environment-Presentation">
+    <strong>📂 Source Code</strong>
+  </a>
+  &nbsp; • &nbsp;
+  <a href="https://github.com/Yassir050/School-Environment-Presentation/actions">
+    <strong>⚙️ GitHub Actions</strong>
+  </a>
+  &nbsp; • &nbsp;
+  <a href="https://github.com/Yassir050/School-Environment-Presentation/commits/main">
+    <strong>📜 Commit History</strong>
+  </a>
+</p>
 
-Additional activities are included on slides 8. Slide 18 is the closing slide.
+---
 
-## 🎯 Key Features
+## 🌱 About the Project
 
-- **Arabic RTL interface:** Designed specifically for Arabic educational content.
-- **Interactive navigation:** Move between slides using the on-screen controls.
-- **Independent slide scrolling:** Long slides scroll within their own presentation area.
-- **Manual presentation control:** Slides do not advance automatically.
-- **Interactive activities:** Classroom questions with answer-checking functionality.
-- **Plastic recycling process:** A visual explanation of the recycling journey, from collection and sorting to reprocessing and new products.
-- **Locally hosted assets:** Images and fonts are stored within the project.
-- **Lightweight architecture:** No framework or application build step is required.
+**School Environment** is an interactive educational presentation designed to raise awareness about environmental issues, pollution, and the importance of protecting our surroundings.
+
+Created for classroom use, the project combines Arabic educational content, custom visual design, interactive activities, and a dedicated plastic recycling initiative.
+
+The presentation aims to make environmental topics easier to understand through clear explanations, visual storytelling, and student participation.
+
+## 🎯 Project Mission
+
+To encourage students to understand environmental challenges, adopt responsible habits, and recognize how recycling and collective action can contribute to a cleaner and more sustainable environment.
+
+## ✨ Key Features
+
+| Feature | Description |
+|---|---|
+| 🌍 Environmental Education | Introduces environmental awareness and pollution topics. |
+| 🇲🇦 Arabic RTL Experience | Fully Arabic presentation with right-to-left layout. |
+| 🎞️ 18 Interactive Slides | Structured educational presentation with on-screen navigation. |
+| 🧠 Classroom Activities | Interactive activities on slides 6, 8, 12, and 16. |
+| ♻️ Recycling Initiative | Dedicated content explaining the plastic recycling process. |
+| 🖼️ Custom Visual Assets | Locally stored images and visual elements. |
+| 🧊 3D Cover Experience | Three.js-powered 3D scene on the first slide. |
+| 📱 Responsive Layout | Presentation layout adapted to different screen sizes. |
+| 🔤 Local Typography | Reem Kufi and Cairo fonts stored locally. |
+| 🧪 Automated Tests | Node.js unit tests and separate browser checks. |
+
+## ♻️ Plastic Recycling Initiative
+
+One of the central themes of the presentation is the importance of recycling plastic and understanding how discarded materials can become useful products.
+
+<p align="center">
+  <img src="assets/img/slide-14/slide-14-stage-1-collection.webp" alt="Plastic collection" width="180">
+  &nbsp;
+  <img src="assets/img/slide-14/slide-14-stage-2-sorting.webp" alt="Plastic sorting" width="180">
+  &nbsp;
+  <img src="assets/img/slide-14/slide-14-stage-3-reprocessing.webp" alt="Plastic reprocessing" width="180">
+  &nbsp;
+  <img src="assets/img/slide-14/slide-14-stage-4-products.webp" alt="Products made from recycled plastic" width="180">
+</p>
+
+The visual process introduces four main stages:
+
+1. **Collection** — Gathering plastic waste.
+2. **Sorting** — Separating collected materials.
+3. **Reprocessing** — Introducing the recycling process.
+4. **New Products** — Showing examples of useful products made from recycled plastic.
+
+> ♻️ The goal is to help students understand the value of recycling and responsible consumption.
+
+## 📚 Presentation Structure
+
+| Slides | Content |
+|---|---|
+| 1–5 | Introduction and environmental topics |
+| 6 | Interactive classroom activity |
+| 7–8 | Environmental content and activity |
+| 9–11 | Environmental awareness |
+| 12 | Interactive classroom activity |
+| 13–15 | Plastic recycling initiative |
+| 16 | Interactive classroom activity |
+| 17 | Final educational content |
+| 18 | Closing slide |
+
+**Total: 18 slides.**
 
 ## 🛠️ Technology Stack
 
 | Technology | Purpose |
 |---|---|
 | HTML5 | Presentation structure |
-| CSS3 | Layout, styling, and animations |
-| JavaScript (ES Modules) | Application logic and slide rendering |
+| CSS3 | Visual design, layouts, and animations |
+| JavaScript ES Modules | Application logic and interactions |
 | Three.js 0.187.0 | 3D cover experience |
 | JSON | Slide content and interface text |
-| Python HTTP Server | Local development server |
+| Python HTTP Server | Local development |
 | Node.js | Automated unit testing |
 
-### Three.js
+### Architecture
 
-Three.js 0.187.0 is vendored locally under `vendor/three/` and is loaded only on the cover slide (slide 1).
-
-Slides 2–18 use static visual assets without additional 3D scenes.
+- Vanilla HTML, CSS, and JavaScript.
+- No frontend framework.
+- No build step.
+- No npm runtime dependencies.
+- Three.js is stored locally and loaded only on slide 1.
+- Slides 2–18 use static images and do not create 3D scenes.
+- Local fonts and images avoid external requests during presentation playback.
 
 ## 🚀 Getting Started
 
-### Prerequisites
+### Requirements
 
 - Python 3
-- Node.js 20 or newer (for running tests)
+- A modern web browser
+- Node.js 20 or newer for tests
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Yassir050/School-Environment-Presentation.git
+```
+
+### 2. Open the Project Folder
+
+```bash
 cd School-Environment-Presentation
 ```
 
-### 2. Start the local server
-
-JavaScript ES modules cannot be loaded directly through `file://`. Run the project using a local HTTP server:
+### 3. Start the Local Server
 
 ```bash
 python -m http.server 8000
 ```
 
-On Windows, you can also use:
+On Windows PowerShell, you can also use:
 
 ```powershell
 py -m http.server 8000
 ```
 
-### 3. Open the presentation
+### 4. Open the Presentation
 
 Visit:
 
@@ -90,66 +175,41 @@ Visit:
 http://localhost:8000
 ```
 
-The presentation will open in your browser.
+> **Note:** The project uses JavaScript ES Modules, so it must be served over HTTP rather than opened directly using `file://`.
 
 ## 🧪 Testing
 
-The project includes automated unit tests and separate browser checks.
+The project includes automated tests to help validate its content, rendering logic, and interactive behavior.
 
-### Unit Tests
-
-Run:
+### Run Unit Tests
 
 ```bash
 npm test
 ```
 
-This executes the Node.js test suite using `node:test` from:
+The test suite uses Node.js `node:test` and is located in:
 
 ```text
 tests/unit/
 ```
 
-Requirements: Node.js 20 or newer.
-
-The unit tests validate:
-
-- Slide structure and content.
-- Activity logic and answer checking.
-- Answer visibility and correctness states.
-- Content rendering coverage.
-- Protected project files.
-- Runtime module constraints.
-- External dependency restrictions.
+The latest recorded local test run completed with **34 passing tests and 0 failures**.
 
 ### Browser Checks
 
 Browser checks are maintained separately and require Playwright with Chromium.
 
-They are not included in `npm test`.
+They cover:
 
-Run:
-
-```bash
-PLAYWRIGHT_MODULE=<path-or-package-name> \
-COVER_BASELINE_DIR=<path-to-approved-baseline> \
-node tests/browser/run-browser-checks.mjs
-```
-
-The browser checks cover:
-
-- Text rendering and DOM content.
-- Introduction paragraphs and slide structure.
+- Slide content rendering.
 - Interactive activity states.
-- Navigation and keyboard inactivity.
-- Responsive layouts at 390, 1280, 1366, 1440, and 1920 pixels.
-- Cover styles and screenshot comparison.
-- WebGL behavior and reduced-motion settings.
-- Console errors and failed or external requests.
+- Navigation behavior.
+- Responsive layouts.
+- Cover appearance and screenshots.
+- Reduced-motion behavior.
+- Console errors and failed requests.
 
-`COVER_BASELINE_DIR` must contain the approved `baseline.json` and corresponding cover screenshots.
-
-Without an approved baseline, the cover comparison cannot be completed.
+See `tests/browser/` for the browser testing implementation and requirements.
 
 ## 📁 Project Structure
 
@@ -157,101 +217,107 @@ Without an approved baseline, the cover comparison cannot be completed.
 School-Environment-Presentation/
 │
 ├── .github/
-│   └── workflows/        # GitHub automation
+│   └── workflows/
+│       └── static.yml
 │
 ├── assets/
-│   ├── img/              # Presentation images
-│   ├── fonts/            # Local font assets
-│   └── SOURCES.md        # Asset sources and licenses
+│   ├── img/
+│   │   ├── slide-14/
+│   │   ├── background-organic-wave.png
+│   │   └── SOURCES.md
+│   └── fonts/
 │
 ├── content/
-│   ├── slides.ar.json    # Arabic slide content
-│   └── strings.ar.json   # Arabic interface strings
+│   ├── slides.ar.json
+│   └── strings.ar.json
 │
 ├── css/
-│   ├── style.css         # Main stylesheet
-│   └── app.css           # Application styling
+│   ├── style.css
+│   └── app.css
 │
 ├── design/
-│   └── DESIGN.md         # Design documentation
+│   └── DESIGN.md
 │
 ├── js/
-│   ├── main.js           # Application entry point
-│   ├── config.js         # Application configuration
-│   ├── core/             # State, routing, and content logic
-│   ├── ui/               # Slide and content rendering
-│   ├── activities/       # Interactive activity logic
-│   └── scenes/           # 3D scene management
+│   ├── main.js
+│   ├── config.js
+│   ├── core/
+│   ├── ui/
+│   │   └── recycling-view.js
+│   ├── activities/
+│   └── scenes/
 │
 ├── tests/
-│   ├── unit/             # Unit tests
-│   ├── browser/          # Browser checks
-│   └── fixtures/         # Protected file fingerprints
+│   ├── unit/
+│   ├── browser/
+│   └── fixtures/
 │
 ├── vendor/
-│   └── three/            # Local Three.js distribution
+│   └── three/
 │
 ├── index.html
 ├── package.json
 └── README.md
 ```
 
-## 📝 Content Architecture
+## 🎨 Design & Visual Identity
 
-Presentation content is stored separately from the application logic.
+The presentation uses a custom visual direction focused on:
 
-- `content/slides.ar.json` contains the Arabic slide content.
-- `content/strings.ar.json` contains interface labels and messages.
-- `js/core/content.js` defines the renderable-content contract.
+- Clear educational hierarchy.
+- Arabic-friendly typography.
+- Consistent slide layouts.
+- Environmental imagery and recycling visuals.
+- Smooth interface interactions.
+- Responsive presentation areas.
 
-Every displayable text field must have a corresponding renderer.
+Fonts included locally:
 
-If a new text field is added without a registered renderer, content validation reports an error.
+- **Reem Kufi**
+- **Cairo**
 
-Technical fields such as `id`, `type`, `number`, `image`, `role`, and `answerKey` are not displayed as presentation text.
+Asset references and licensing information are documented in `assets/SOURCES.md`.
 
-## 📦 Dependencies & Licenses
+## 🧭 Navigation & Presentation Behavior
 
-The project has no npm runtime dependencies.
+- Slides are controlled using the on-screen navigation buttons.
+- Slides do not advance automatically.
+- The navigation bar stays below the slide area.
+- Long slides scroll independently within the slide area.
+- Keyboard shortcuts are not enabled.
 
-| Dependency | Version | License | Location |
-|---|---|---|---|
-| Three.js | 0.187.0 | MIT | `vendor/three/` |
-| Reem Kufi | Local font | OFL 1.1 | `assets/` |
-| Cairo | Local font | OFL 1.1 | `assets/` |
+## 🌐 Deployment & Project Links
 
-`package.json` contains the test script only.
+| Resource | Link |
+|---|---|
+| 📂 GitHub Repository | [Source Code](https://github.com/Yassir050/School-Environment-Presentation) |
+| ⚙️ GitHub Actions | [Workflow Runs](https://github.com/Yassir050/School-Environment-Presentation/actions) |
+| 📜 Commit History | [Project History](https://github.com/Yassir050/School-Environment-Presentation/commits/main) |
+| 🐛 Issues | [Report an Issue](https://github.com/Yassir050/School-Environment-Presentation/issues) |
 
-Third-party asset sources and licensing information are documented in `assets/SOURCES.md`.
+GitHub Pages deployment status can be checked through the repository's Actions and Pages settings. A public demo link can be added here once deployment is confirmed.
 
-## 🚫 Current Scope
+## 👨‍💻 Author
 
-The following features are not part of the current presentation:
+**Yassir Boughaba**
 
-- Presenter Panel and presenter notes.
-- Presenter Timer.
-- Projector Mode.
-- Automatic slide advancement.
-- Keyboard navigation shortcuts.
-- Sound and audio playback.
-- Service worker and PWA installation.
-- Offline infrastructure.
+Student · Technology Enthusiast
+1337
 
-The arrow keys, Space, Home, End, O, H, F, and M do not trigger presentation actions.
+Interested in programming, artificial intelligence, web development, and educational technology.
 
-## 🌐 Deployment
-
-GitHub Pages is the intended hosting platform.
-
-Deployment configuration is maintained separately from the local development workflow. Check the repository's GitHub Actions and Pages settings for the current deployment status.
-
-## 📄 License
-
-Project-specific source code, presentation content, and original assets are maintained in this repository.
-
-Third-party libraries, fonts, and assets remain subject to their respective licenses. See `assets/SOURCES.md` and the relevant license files for details.
+<p align="center">
+  <a href="https://github.com/Yassir050">
+    <img src="https://img.shields.io/badge/GitHub-Yassir050-181717?style=for-the-badge&logo=github" alt="GitHub Profile">
+  </a>
+</p>
 
 ---
 
-**School Environment Presentation**  
-*Learn about our environment. Understand the challenges. Take action.* 🌍
+<p align="center">
+  <strong>🌍 Protect Our Environment. ♻️ Make Recycling Matter.</strong>
+</p>
+
+<p align="center">
+  Made with 💚 for environmental awareness and education.
+</p>
