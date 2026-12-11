@@ -1,4 +1,3 @@
-# School Environment
 
 <h1>
   <img src="./assets/icons/favicon.svg" width="46" height="46" alt="School Environment Logo" align="center">
