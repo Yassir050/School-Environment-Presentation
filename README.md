@@ -16,6 +16,9 @@
 
 <p align="center">
   <strong>Understand Our Environment. Reduce Pollution. Build a Sustainable Future.</strong>
+  ### 🌐 Live Demo
+
+[**Open School Environment Presentation**](https://yassir050.github.io/School-Environment-Presentation/)
 </p>
 
 <p align="center">
