@@ -1,24 +1,26 @@
+# School Environment
 
 <h1>
-  <img src="./assets/icons/favicon.svg"
-       alt=""
-       width="46"
-       height="46"
-       align="center">
+  <img src="./assets/icons/favicon.svg" width="46" height="46" alt="School Environment Logo" align="center">
   School Environment
 </h1>
 
-### An Interactive Environmental Awareness Presentation
+<p align="center">
+  <strong>An Interactive Environmental Awareness Presentation</strong>
+</p>
 
 <p align="center">
-  <img src="assets/img/slide-14/slide-14-stage-4-products.webp" alt="Recycled plastic products — School Environment Presentation" width="760">
+  <img src="./assets/img/slide-14/slide-14-stage-4-products.webp" alt="Products made from recycled plastic" width="760">
 </p>
 
 <p align="center">
   <strong>Understand Our Environment. Reduce Pollution. Build a Sustainable Future.</strong>
-  ### 🌐 Live Demo
+</p>
 
-[**Open School Environment Presentation**](https://yassir050.github.io/School-Environment-Presentation/)
+<p align="center">
+  <a href="https://yassir050.github.io/School-Environment-Presentation/">
+    <strong>🌍 View Live Presentation →</strong>
+  </a>
 </p>
 
 <p align="center">
@@ -44,17 +46,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Yassir050/School-Environment-Presentation">
-    <strong>📂 Source Code</strong>
-  </a>
+  <a href="https://github.com/Yassir050/School-Environment-Presentation"><strong>📂 Source Code</strong></a>
   &nbsp; • &nbsp;
-  <a href="https://github.com/Yassir050/School-Environment-Presentation/actions">
-    <strong>⚙️ GitHub Actions</strong>
-  </a>
+  <a href="https://github.com/Yassir050/School-Environment-Presentation/actions"><strong>⚙️ GitHub Actions</strong></a>
   &nbsp; • &nbsp;
-  <a href="https://github.com/Yassir050/School-Environment-Presentation/commits/main">
-    <strong>📜 Commit History</strong>
-  </a>
+  <a href="https://github.com/Yassir050/School-Environment-Presentation/commits/main"><strong>📜 Commit History</strong></a>
 </p>
 
 ---
@@ -65,7 +61,7 @@
 
 Created for classroom use, the project combines Arabic educational content, custom visual design, interactive activities, and a dedicated plastic recycling initiative.
 
-The presentation aims to make environmental topics easier to understand through clear explanations, visual storytelling, and student participation.
+The presentation makes environmental topics easier to understand through clear explanations, visual storytelling, and student participation.
 
 ## 🎯 Project Mission
 
@@ -76,7 +72,7 @@ To encourage students to understand environmental challenges, adopt responsible 
 | Feature | Description |
 |---|---|
 | 🌍 Environmental Education | Introduces environmental awareness and pollution topics. |
-| 🇲🇦 Arabic RTL Experience | Fully Arabic presentation with right-to-left layout. |
+| 🇲🇦 Arabic RTL Experience | Arabic presentation with a right-to-left layout. |
 | 🎞️ 18 Interactive Slides | Structured educational presentation with on-screen navigation. |
 | 🧠 Classroom Activities | Interactive activities on slides 6, 8, 12, and 16. |
 | ♻️ Recycling Initiative | Dedicated content explaining the plastic recycling process. |
@@ -91,13 +87,13 @@ To encourage students to understand environmental challenges, adopt responsible 
 One of the central themes of the presentation is the importance of recycling plastic and understanding how discarded materials can become useful products.
 
 <p align="center">
-  <img src="assets/img/slide-14/slide-14-stage-1-collection.webp" alt="Plastic collection" width="180">
+  <img src="./assets/img/slide-14/slide-14-stage-1-collection.webp" alt="Plastic collection" width="180">
   &nbsp;
-  <img src="assets/img/slide-14/slide-14-stage-2-sorting.webp" alt="Plastic sorting" width="180">
+  <img src="./assets/img/slide-14/slide-14-stage-2-sorting.webp" alt="Plastic sorting" width="180">
   &nbsp;
-  <img src="assets/img/slide-14/slide-14-stage-3-reprocessing.webp" alt="Plastic reprocessing" width="180">
+  <img src="./assets/img/slide-14/slide-14-stage-3-reprocessing.webp" alt="Plastic reprocessing" width="180">
   &nbsp;
-  <img src="assets/img/slide-14/slide-14-stage-4-products.webp" alt="Products made from recycled plastic" width="180">
+  <img src="./assets/img/slide-14/slide-14-stage-4-products.webp" alt="Products made from recycled plastic" width="180">
 </p>
 
 The visual process introduces four main stages:
@@ -233,6 +229,8 @@ School-Environment-Presentation/
 │       └── static.yml
 │
 ├── assets/
+│   ├── icons/
+│   │   └── favicon.svg
 │   ├── img/
 │   │   ├── slide-14/
 │   │   ├── background-organic-wave.png
@@ -300,20 +298,22 @@ Asset references and licensing information are documented in `assets/SOURCES.md`
 
 ## 🌐 Deployment & Project Links
 
+The presentation is published using **GitHub Pages**.
+
 | Resource | Link |
 |---|---|
+| 🌍 Live Presentation | [Open Live Demo](https://yassir050.github.io/School-Environment-Presentation/) |
 | 📂 GitHub Repository | [Source Code](https://github.com/Yassir050/School-Environment-Presentation) |
 | ⚙️ GitHub Actions | [Workflow Runs](https://github.com/Yassir050/School-Environment-Presentation/actions) |
 | 📜 Commit History | [Project History](https://github.com/Yassir050/School-Environment-Presentation/commits/main) |
 | 🐛 Issues | [Report an Issue](https://github.com/Yassir050/School-Environment-Presentation/issues) |
-
-GitHub Pages deployment status can be checked through the repository's Actions and Pages settings. A public demo link can be added here once deployment is confirmed.
 
 ## 👨‍💻 Author
 
 **Yassir Boughaba**
 
 Student · Technology Enthusiast
+
 1337
 
 Interested in programming, artificial intelligence, web development, and educational technology.
