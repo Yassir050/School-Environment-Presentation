@@ -1,11 +1,13 @@
+
 <h1>
-  <img src="assets/img/school-environment-logo.svg"
+  <img src="./assets/icons/favicon.svg"
+       alt=""
        width="46"
        height="46"
-       alt="School Environment Logo"
-       style="vertical-align: middle;">
+       align="center">
   School Environment
 </h1>
+
 ### An Interactive Environmental Awareness Presentation
 
 <p align="center">
