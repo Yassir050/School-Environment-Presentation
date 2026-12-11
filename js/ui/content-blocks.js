@@ -43,14 +43,28 @@ export function renderSections(doc, sections) {
 }
 
 // Slide 9: two groups side by side, each with a heading and its points.
+// The scientific caveat stays inside its own health point (same <li>, same text), but its clause is
+// wrapped in a span so CSS can set it apart. Concatenated, the span and text equal the original string.
+const SCIENTIFIC_CAVEAT = 'دون إثبات علاقة سببية';
+
+function pointWithCaveat(doc, text) {
+  const li = el(doc, 'li', '');
+  const at = text.indexOf(SCIENTIFIC_CAVEAT);
+  if (at <= 0) {
+    li.textContent = text;
+    return li;
+  }
+  li.append(doc.createTextNode(text.slice(0, at)), el(doc, 'span', 'slide__caveat', text.slice(at), 'sections'));
+  return li;
+}
+
 export function renderSectionPoints(doc, sections) {
   const wrap = el(doc, 'div', 'content-columns');
   for (const section of sections) {
     const column = el(doc, 'section', 'content-column');
-    column.append(
-      el(doc, 'h3', 'content-column__heading t-h2', section.heading, 'sections'),
-      list(doc, 'slide__list t-body', section.points, 'sections'),
-    );
+    const ul = el(doc, 'ul', 'slide__list t-body', undefined, 'sections');
+    for (const point of section.points) ul.append(pointWithCaveat(doc, point));
+    column.append(el(doc, 'h3', 'content-column__heading t-h2', section.heading, 'sections'), ul);
     wrap.append(column);
   }
   return [wrap];
@@ -70,8 +84,43 @@ export function renderTerms(doc, elements) {
   return [dl];
 }
 
+// Slide 7: PM2.5 scale values. They mirror the air description text, which states both values.
+const PM25_SCALE_MAX = 70;
+const PM25_WHO_GUIDELINE = 5;
+const PM25_PAKISTAN_2025 = 67.3;
+
+// Decorative scale for the air card. Hidden from screen readers because the description already
+// states both values and their meaning. Position: 0 at the start edge (right in RTL), 70 at the end.
+function pm25Scale(doc, labels) {
+  const wrap = el(doc, 'div', 'pm-scale');
+  wrap.setAttribute('aria-hidden', 'true');
+
+  const track = el(doc, 'div', 'pm-scale__track');
+  const markers = [
+    ['who', PM25_WHO_GUIDELINE, labels.who, String(PM25_WHO_GUIDELINE)],
+    ['pakistan', PM25_PAKISTAN_2025, labels.pakistan, String(PM25_PAKISTAN_2025)],
+  ];
+  for (const [name, value, label, shown] of markers) {
+    const marker = el(doc, 'span', `pm-scale__marker pm-scale__marker--${name}`);
+    marker.style.setProperty('--pm', String(value));
+    marker.append(
+      el(doc, 'span', 'pm-scale__value', shown),
+      el(doc, 'span', 'pm-scale__name', label),
+    );
+    track.append(marker);
+  }
+
+  const bounds = el(doc, 'div', 'pm-scale__bounds');
+  const maxLabel = el(doc, 'span', '', `${PM25_SCALE_MAX} µg/m³`);
+  maxLabel.dir = 'ltr'; // keep the number and unit in reading order inside the RTL page
+  bounds.append(el(doc, 'span', '', '0'), maxLabel);
+
+  wrap.append(track, bounds);
+  return wrap;
+}
+
 // Slide 7: pollution types as cards with a name and a description.
-export function renderTypes(doc, types) {
+export function renderTypes(doc, types, strings) {
   const ul = el(doc, 'ul', 'content-cards');
   for (const item of types) {
     const li = el(doc, 'li', 'content-card');
@@ -79,6 +128,9 @@ export function renderTypes(doc, types) {
       el(doc, 'h3', 'content-card__title t-h2', item.name, 'types'),
       el(doc, 'p', 'content-card__text t-body', item.description, 'types'),
     );
+    if (item.id === 'air' && strings?.pollutionScale) {
+      li.append(pm25Scale(doc, strings.pollutionScale));
+    }
     ul.append(li);
   }
   return [ul];
@@ -130,4 +182,11 @@ export function renderGoals(doc, goals, schoolRole) {
     wrap.append(list(doc, 'slide__list t-body content-role', schoolRole, 'schoolRole'));
   }
   return [wrap];
+}
+
+// Slide 10: one tile per challenge, each statement as plain text in its own list item (no numbering).
+export function renderChallenges(doc, items) {
+  const ul = el(doc, 'ul', 'slide__challenges t-body', undefined, 'challenges');
+  for (const item of items) ul.append(el(doc, 'li', 'slide__challenge', item));
+  return [ul];
 }

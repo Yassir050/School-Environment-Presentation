@@ -8,9 +8,10 @@ import { renderAnswerActivity } from '../activities/answer-view.js';
 import { renderComparison, renderScenario } from '../activities/discussion-view.js';
 import { SCENE_BY_SLIDE_NUMBER } from '../scenes/scene-map.js';
 import { altText } from './alt-text.js';
+import { renderRecyclingProcess } from './recycling-view.js';
 import {
   renderParagraphs, renderSections, renderSectionPoints, renderTerms, renderTypes,
-  renderList, renderSorting, renderSteps, renderGoals,
+  renderList, renderChallenges, renderSorting, renderSteps, renderGoals,
 } from './content-blocks.js';
 
 const TEXT_FIELDS = [
@@ -204,6 +205,12 @@ export function renderSlide(slide, { doc = document, strings } = {}) {
   section.append(title);
 
   for (const field of TEXT_FIELDS) {
+    // Slide 14 renders its safety note after the steps (renderRecyclingProcess).
+    if (slide.type === 'recyclingProcess' && field === 'safetyNote') continue;
+    // Slide 17: the closing message follows the statements (appended below), not precedes them.
+    if (slide.type === 'conclusion' && field === 'closingMessage') continue;
+    // Slide 18: the question and closing message follow the appreciation, in source order (appended below).
+    if (slide.type === 'thanks' && (field === 'closingQuestion' || field === 'closingMessage')) continue;
     if (typeof slide[field] === 'string' && slide[field].trim() !== '') {
       if (field === 'intro') {
         // Blank lines separate paragraphs; each paragraph is its own element.
@@ -243,16 +250,36 @@ export function renderSlide(slide, { doc = document, strings } = {}) {
     }
   }
 
+  if (slide.type === 'conclusion' && typeof slide.closingMessage === 'string' && slide.closingMessage.trim() !== '') {
+    section.append(textBlock(doc, 'p', 'slide__closing t-h2', slide.closingMessage, 'closingMessage'));
+  }
+
+  if (slide.type === 'thanks') {
+    if (typeof slide.closingQuestion === 'string' && slide.closingQuestion.trim() !== '') {
+      section.append(textBlock(doc, 'p', 'slide__question t-body', slide.closingQuestion, 'closingQuestion'));
+    }
+    if (typeof slide.closingMessage === 'string' && slide.closingMessage.trim() !== '') {
+      section.append(textBlock(doc, 'p', 'slide__closing t-h2', slide.closingMessage, 'closingMessage'));
+    }
+  }
+
   // Structured content: each type has its own renderer (js/ui/content-blocks.js).
   if (Array.isArray(slide.sections)) {
     const render = slide.type === 'effects' ? renderSectionPoints : renderSections;
     section.append(...render(doc, slide.sections));
   }
   if (Array.isArray(slide.elements)) section.append(...renderTerms(doc, slide.elements));
-  if (Array.isArray(slide.types)) section.append(...renderTypes(doc, slide.types));
-  if (Array.isArray(slide.challenges)) section.append(...renderList(doc, slide.challenges, 'challenges'));
+  if (Array.isArray(slide.types)) section.append(...renderTypes(doc, slide.types, strings));
+  if (typeof slide.sourceNote === 'string' && slide.sourceNote.trim() !== '') {
+    section.append(textBlock(doc, 'p', 't-ui slide__source', slide.sourceNote, 'sourceNote'));
+  }
+  if (Array.isArray(slide.challenges)) section.append(...renderChallenges(doc, slide.challenges));
   if (slide.wasteSorting) section.append(...renderSorting(doc, slide.wasteSorting));
-  if (Array.isArray(slide.stages)) section.append(...renderSteps(doc, slide.stages));
+  if (slide.type === 'recyclingProcess' && Array.isArray(slide.stages)) {
+    section.append(...renderRecyclingProcess(doc, slide));
+  } else if (Array.isArray(slide.stages)) {
+    section.append(...renderSteps(doc, slide.stages));
+  }
   if (Array.isArray(slide.goals) || Array.isArray(slide.schoolRole)) {
     section.append(...renderGoals(doc, slide.goals, slide.schoolRole));
   }

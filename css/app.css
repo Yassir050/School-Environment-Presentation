@@ -84,32 +84,127 @@
   min-block-size: var(--space-12);
 }
 
+/* ===================== NAVIGATION — TRANSPARENT LIQUID GLASS (single section) ===================== */
+
 .app-nav {
-  /* Part of the layout below the slide area (not a floating layer). Dark glass, centred. */
+  /* Part of the layout below the slide area (not a floating layer). Transparent glass, centred. */
   position: relative;
   flex: none;
   z-index: var(--z-navigation);
   width: min(var(--content-max-width), 100% - 2 * var(--stage-margin));
   margin: 0 auto var(--space-4);
+  margin-inline: var(--stage-margin);
   padding: 8px 14px;
   color: var(--color-text);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  background: var(--glass-fill-flat);
-  border: 1px solid var(--glass-border-outer);
-  box-shadow: var(--shadow-glass);
-  border-radius: var(--radius-pill);
-  margin-inline: var(--stage-margin);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(220, 255, 236, 0.22);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 8px 32px rgba(0, 0, 0, 0.20);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  transition:
+    border-color 250ms ease,
+    box-shadow 250ms ease;
 }
 
-
 .app-nav__counter {
-  color: var(--color-text-muted);
+  /* Numbers read left to right even inside the RTL bar, so "7 / 18" is not shown reversed. */
+  direction: ltr;
+  unicode-bidi: isolate;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  min-width: 90px;
+  margin: 0;
+  color: #E7F8EC;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Progress bar under the counter. The width is set by main.js through --progress. */
+.app-nav__counter::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(
+    to left,
+    #65D99A var(--progress, 0%),
+    rgba(255, 255, 255, 0.15) var(--progress, 0%)
+  );
+  box-shadow: 0 0 10px rgba(101, 217, 154, 0.25);
+}
+
+/* Both navigation button styles become transparent glass. */
+.app-nav .btn--primary,
+.app-nav .btn--secondary {
+  position: relative;
+  overflow: hidden;
+  color: #F0FFF5;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(220, 255, 236, 0.22);
+  border-radius: 18px;
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 5px 18px rgba(0, 0, 0, 0.12);
+  transition:
+    background 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
+}
+
+@media (hover: hover) {
+  .app-nav .btn:not(:disabled):hover {
+    background: rgba(25, 200, 120, 0.12);
+    border-color: rgba(101, 217, 154, 0.55);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      0 0 22px rgba(25, 200, 120, 0.12);
+    transform: translateY(-2px);
+  }
+}
+
+.app-nav .btn:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.app-nav .btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.app-nav .btn:focus-visible {
+  outline: 2px solid #65D99A;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .app-nav,
+  .app-nav .btn {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(6, 30, 22, 0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-nav,
+  .app-nav .btn {
+    transition: none;
+  }
 }
 
 .btn {
@@ -158,7 +253,17 @@
   .app-nav {
     width: calc(100% - 2 * var(--space-3));
     padding: 8px 12px;
-    border-radius: var(--radius-md);
+    border-radius: 20px;
+    gap: 8px;
+  }
+
+  .app-nav .btn {
+    border-radius: 15px;
+    padding-inline: 14px;
+  }
+
+  .app-nav__counter {
+    min-width: 76px;
   }
 
   .btn {
@@ -1241,7 +1346,7 @@ body:not(.is-cover) .stage.is-slide-entering { opacity: 0; }
 .content-step__title,
 .content-term__name {
   margin: 0;
-  color: var(--color-accent);
+  color: var(--color-accent-on-dark);
 }
 
 .content-section__text,
@@ -1399,13 +1504,11 @@ body:not(.is-cover) .stage.is-slide-entering { opacity: 0; }
 }
 
 .stage:has(> [data-slide-id]:not([data-slide-id="slide-01"])) :is(.slide__image, .discussion__image) {
-  display: block;
-  inline-size: 100%;
+  inline-size: auto;
   max-inline-size: 100%;
-  block-size: 300px;
+  max-block-size: 300px;
   margin-inline: auto;
-  object-fit: cover;
-  object-position: center;
+  object-fit: contain;
 }
 
 .stage:has(> [data-slide-id]:not([data-slide-id="slide-01"])) .media-pair {
@@ -1425,7 +1528,7 @@ body:not(.is-cover) .stage.is-slide-entering { opacity: 0; }
 
 @media (max-width: 767px) {
   .stage:has(> [data-slide-id]:not([data-slide-id="slide-01"])) :is(.slide__image, .discussion__image) {
-    block-size: 220px;
+    max-block-size: 220px;
   }
 }
 
@@ -1532,550 +1635,2114 @@ body:not(.is-cover) .stage.is-slide-entering { opacity: 0; }
     transition: none;
   }
 }
-
-
-/* ===================== CINEMATIC FOREST BACKGROUND — SLIDES 2–18 ===================== */
-
-body:not(.is-cover) {
-  min-height: 100dvh;
-  background:
-    linear-gradient(
-      rgba(4, 17, 12, .58),
-      rgba(4, 17, 12, .70)
-    ),
-    radial-gradient(
-      ellipse 40% 46% at 76% 48%,
-      rgba(8, 122, 69, .18),
-      transparent 75%
-    ),
-    radial-gradient(
-      ellipse 36% 42% at 15% 82%,
-      rgba(25, 200, 120, .08),
-      transparent 72%
-    ),
-    url("../assets/img/forest-background-new.png")
-      center / cover no-repeat;
-  background-attachment: fixed;
+.slide__source {
+  max-inline-size: 70ch;
+  margin-block-start: var(--space-3);
+  color: var(--color-text-muted);
+  white-space: pre-line;
+  font-size: 0.875rem;
 }
 
-body:not(.is-cover) .stage {
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  isolation: auto;
-}
+/* ===================== SLIDE 1 (COVER) — V8 PHONE LAYOUT FIX =====================
+   The desktop column template (.cover__layout, minmax(360px, .92fr)) is declared after the
+   phone rule in this file, so it overrode the single-column phone layout at 390px: the copy
+   column collapsed to 0px and the title, subtitle and start button fell off-screen.
+   This block sits after every cover rule and restores the phone layout. Desktop is unchanged. */
+@media (max-width: 640px) {
+  .cover__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-body:not(.is-cover) .stage::before {
-  display: none !important;
-}
-
-
-/* ===================== NAVIGATION — TRANSPARENT LIQUID GLASS ===================== */
-
-.app-nav {
-  position: relative;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(220, 255, 236, 0.22);
-  border-radius: 24px;
-
-  backdrop-filter: blur(28px) saturate(165%);
-  -webkit-backdrop-filter: blur(28px) saturate(165%);
-
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 8px 32px rgba(0, 0, 0, 0.20);
-
-  transition:
-    border-color 250ms ease,
-    box-shadow 250ms ease;
-}
-
-.app-nav__counter {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 9px;
-  min-width: 90px;
-  margin: 0;
-  color: #E7F8EC;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.app-nav__counter::after {
-  content: "";
-  display: block;
-  width: 100%;
-  height: 3px;
-  border-radius: 99px;
-  background: linear-gradient(
-    to left,
-    #65D99A var(--progress, 0%),
-    rgba(255, 255, 255, 0.15) var(--progress, 0%)
-  );
-  box-shadow: 0 0 10px rgba(101, 217, 154, 0.25);
-}
-
-/* Both navigation button styles become transparent glass. */
-.app-nav .btn--primary,
-.app-nav .btn--secondary {
-  position: relative;
-  overflow: hidden;
-
-  color: #F0FFF5;
-  background: rgba(255, 255, 255, 0.045);
-
-  border: 1px solid rgba(220, 255, 236, 0.22);
-  border-radius: 18px;
-
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.10),
-    0 5px 18px rgba(0, 0, 0, 0.12);
-
-  transition:
-    background 220ms ease,
-    border-color 220ms ease,
-    box-shadow 220ms ease,
-    transform 220ms ease;
-}
-
-@media (hover: hover) {
-  .app-nav .btn:not(:disabled):hover {
-    background: rgba(25, 200, 120, 0.12);
-    border-color: rgba(101, 217, 154, 0.55);
-
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.16),
-      0 0 22px rgba(25, 200, 120, 0.12);
-
-    transform: translateY(-2px);
+  .cover__copy {
+    inline-size: 100%;
+    min-inline-size: 0;
   }
 }
 
-.app-nav .btn:not(:disabled):active {
-  transform: scale(0.97);
+/* ===================== SLIDE 1 (COVER) — V8 REDESIGN =====================
+   Cover-only rules. Earth scene, cover markup and cover renderer are untouched.
+   Liquid Glass: layered translucent fill, one soft highlight edge, restrained blur.
+   Start button: solid emerald, clear focus ring, no endless glow. */
+
+.cover__title {
+  text-shadow: 0 2px 28px rgba(0, 0, 0, .32);
 }
 
-.app-nav .btn:disabled {
-  opacity: 0.38;
-  cursor: not-allowed;
+.cover__subtitle {
+  color: rgba(167, 216, 181, .96);
 }
 
-.app-nav .btn:focus-visible {
-  outline: 2px solid #65D99A;
+.cover__presenter {
+  position: relative;
+  gap: 6px;
+  min-inline-size: min(100%, 360px);
+  padding: 20px 24px;
+  border: 1px solid rgba(167, 216, 181, .26);
+  border-radius: 22px;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, .12) 0%, rgba(255, 255, 255, .03) 44%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(180deg, rgba(14, 62, 44, .58), rgba(6, 30, 22, .68));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .22),
+    inset 0 -1px 0 rgba(0, 0, 0, .25),
+    0 18px 40px rgba(0, 0, 0, .22);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  transition: border-color 260ms ease, box-shadow 260ms ease, transform 260ms ease;
+}
+
+.cover__presenter:hover {
+  border-color: rgba(127, 209, 155, .5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .26),
+    inset 0 -1px 0 rgba(0, 0, 0, .25),
+    0 22px 44px rgba(0, 0, 0, .26),
+    0 0 26px rgba(25, 200, 120, .10);
+  transform: translateY(-2px);
+}
+
+.cover__presenter-label,
+.cover__presenter-school {
+  color: rgba(167, 216, 181, .92);
+  font-size: 15px;
+}
+
+.cover__presenter-name {
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.cover__start {
+  min-inline-size: 250px;
+  min-block-size: 60px;
+  padding: 14px 42px;
+  border: 1px solid rgba(127, 209, 155, .55);
+  border-radius: 18px;
+  background: linear-gradient(135deg, #08703F 0%, #087A45 55%, #066239 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .28),
+    inset 0 -1px 0 rgba(0, 0, 0, .22),
+    0 10px 26px rgba(8, 122, 69, .34);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  font-size: 20px;
+  font-weight: 800;
+  /* Entrance only. The infinite glow pulse is removed: no continuous animation on the cover. */
+  animation: cover-button-enter 850ms 1050ms ease both;
+  transition: transform 200ms ease, box-shadow 220ms ease, border-color 220ms ease, background 220ms ease;
+}
+
+.cover__start:hover {
+  transform: translateY(-3px);
+  border-color: rgba(127, 209, 155, .8);
+  background: linear-gradient(135deg, #0A8A4E 0%, #08703F 55%, #066239 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .32),
+    inset 0 -1px 0 rgba(0, 0, 0, .22),
+    0 14px 32px rgba(8, 122, 69, .42),
+    0 0 26px rgba(25, 200, 120, .16);
+}
+
+.cover__start:focus-visible {
+  outline: 3px solid var(--cover-glow);
   outline-offset: 4px;
 }
 
-@media (max-width: 767px) {
-  .app-nav {
-    border-radius: 20px;
-    gap: 8px;
-    background: rgba(255, 255, 255, 0.045);
+.cover__start:active {
+  transform: translateY(0) scale(.98);
+  transition-duration: 90ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover__presenter,
+  .cover__presenter:hover,
+  .cover__start,
+  .cover__start:hover,
+  .cover__start:active {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ===================== SLIDE 1 (COVER) — HORIZON COMPOSITION =====================
+   Approved direction "Horizon". Cover-only rules, appended after all cover rules.
+   The Earth scene (js/scenes/*) is unchanged; its canvas resizes through its own ResizeObserver.
+   Earth is the focal point on desktop; the title sits on a horizon rule; actions are grouped.
+   Phone is its own composition: Earth above, a full-width reading column below. */
+
+/* Desktop and laptop: Earth dominant, copy column aligned to it */
+@media (min-width: 901px) {
+  .cover__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    gap: clamp(28px, 3.4vw, 72px);
+    align-items: center;
   }
 
-  .app-nav .btn {
-    border-radius: 15px;
-    padding-inline: 14px;
+  .cover__visual {
+    min-block-size: 0;
+    justify-items: center;
+  }
+
+  .cover__earth {
+    inline-size: min(100%, 880px);
+    max-inline-size: 100%;
+  }
+
+  .cover__copy {
+    align-self: center;
+    justify-self: stretch;
+    gap: clamp(18px, 2.4vh, 30px);
+  }
+
+  .cover__title {
+    font-size: clamp(56px, 4.6vw, 80px);
+    line-height: 1.22;
+    max-inline-size: 14em;
+  }
+}
+
+/* Tablet portrait and small landscape */
+@media (min-width: 641px) and (max-width: 900px) {
+  .cover__layout {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    gap: clamp(18px, 3vw, 36px);
+    align-items: center;
+  }
+
+  .cover__earth {
+    inline-size: min(100%, 360px);
+  }
+
+  .cover__title {
+    font-size: clamp(38px, 5vw, 52px);
+    line-height: 1.26;
+  }
+
+  .cover__start {
+    inline-size: 100%;
+  }
+}
+
+/* Desktop shorter than 800px tall (includes 1280x800): keep Earth large without scrolling */
+@media (min-width: 641px) and (max-height: 800px) {
+  .cover__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    gap: clamp(24px, 3vw, 56px);
+    align-items: center;
+  }
+
+  .cover__earth {
+    inline-size: min(100%, clamp(340px, 62vh, 560px));
+  }
+
+  .cover__title {
+    font-size: clamp(38px, 3.6vw, 56px);
+    line-height: 1.24;
+  }
+
+  .cover__presenter {
+    padding: 14px 20px;
+  }
+
+  .cover__start {
+    min-block-size: 54px;
+  }
+}
+
+/* Horizon rule under the title (all sizes) */
+.cover__title::after {
+  content: "";
+  display: block;
+  inline-size: clamp(72px, 9vw, 128px);
+  block-size: 2px;
+  margin-block-start: clamp(12px, 2vh, 20px);
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(127, 209, 155, 0), var(--cover-glow) 40%, rgba(127, 209, 155, .25));
+}
+
+/* Phone: its own composition, Earth above, reading column below */
+@media (max-width: 640px) {
+  .cover {
+    padding: 16px 20px 24px;
+  }
+
+  .cover__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding-block: 8px 0;
+    align-items: start;
+  }
+
+  .cover__visual {
+    block-size: clamp(240px, 36svh, 330px);
+    min-block-size: 0;
+    justify-items: center;
+  }
+
+  .cover__earth {
+    inline-size: clamp(230px, 64vw, 300px);
+  }
+
+  .cover__copy {
+    gap: 14px;
+    align-items: stretch;
+    inline-size: 100%;
+  }
+
+  .cover__title {
+    font-size: clamp(32px, 9vw, 40px);
+    line-height: 1.36;
+    max-inline-size: none;
+  }
+
+  .cover__subtitle {
+    font-size: 19px;
+    line-height: 1.6;
+  }
+
+  .cover__presenter {
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding: 16px 18px;
+  }
+
+  .cover__start {
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 56px;
+  }
+}
+
+/* Reduced motion: no entrance movement, no hover lift (state colours stay) */
+@media (prefers-reduced-motion: reduce) {
+  .cover__earth,
+  .cover__title::after {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Large desktop: wider copy column so the title keeps two lines */
+@media (min-width: 1600px) {
+  .cover__layout {
+    inline-size: min(100%, 1680px);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}
+
+/* ===================== SLIDE 2 — THREE PILLARS =====================
+   Scoped to slide 2 only. Text is unchanged. Icons are inline SVG data URIs chosen for each point's meaning. */
+
+/* Lead paragraph (first paragraph) and secondary paragraph */
+[data-slide-id="slide-02"] > p.slide__text:nth-of-type(1) {
+  max-inline-size: 46em;
+  font-size: clamp(20px, 1.8vw, 26px);
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+[data-slide-id="slide-02"] > p.slide__text:nth-of-type(2) {
+  max-inline-size: 46em;
+  font-size: clamp(18px, 1.4vw, 20px);
+  line-height: 1.75;
+  color: rgba(167, 216, 181, .96);
+}
+
+/* Horizon-style divider between the intro and the three points */
+[data-slide-id="slide-02"] .content-sections {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding-block-start: 28px;
+}
+
+[data-slide-id="slide-02"] .content-sections::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: min(100%, 46em);
+  block-size: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(127, 209, 155, .75), rgba(127, 209, 155, .08));
+}
+
+/* Glass tiles: restrained blur, one edge highlight, text kept on a dark, opaque-enough base */
+[data-slide-id="slide-02"] .content-section {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 24px 22px 26px;
+  border: 1px solid rgba(167, 216, 181, .22);
+  border-radius: 18px;
+  background:
+    linear-gradient(170deg, rgba(255, 255, 255, .09) 0%, rgba(255, 255, 255, .02) 46%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(180deg, rgba(14, 62, 44, .55), rgba(6, 30, 22, .66));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 14px 32px rgba(0, 0, 0, .18);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+
+[data-slide-id="slide-02"] .content-section::before {
+  content: "";
+  display: block;
+  inline-size: 44px;
+  block-size: 44px;
+  margin-block-end: 6px;
+  background: center / contain no-repeat;
+}
+
+/* Each point has its own icon and its own top accent: distinct, but one family */
+[data-slide-id="slide-02"] .content-section:nth-child(1)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2319C878' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19c0-8 5-13 14-14 0 9-5 14-13 14z'/%3E%3Cpath d='M5 19l8-8'/%3E%3C/svg%3E"); }
+[data-slide-id="slide-02"] .content-section:nth-child(2)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E2B45B' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4l9 16H3z'/%3E%3Cpath d='M12 10v4'/%3E%3Cpath d='M12 17.5v.5'/%3E%3C/svg%3E"); }
+[data-slide-id="slide-02"] .content-section:nth-child(3)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A7D8B5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.5C9.8 4.9 6.8 4.4 3 5v13c3.8-.6 6.8-.1 9 1.5z'/%3E%3Cpath d='M12 6.5c2.2-1.6 5.2-2.1 9-1.5v13c-3.8-.6-6.8-.1-9 1.5z'/%3E%3C/svg%3E"); }
+
+[data-slide-id="slide-02"] .content-section:nth-child(2) {
+  border-top-color: rgba(226, 180, 91, .55);
+}
+
+[data-slide-id="slide-02"] .content-section__heading {
+  margin: 0;
+  font-size: clamp(20px, 1.7vw, 24px);
+  color: var(--color-accent-on-dark);
+}
+
+[data-slide-id="slide-02"] .content-section__text {
+  margin: 0;
+  font-size: clamp(18px, 1.3vw, 19px);
+  line-height: 1.75;
+  color: var(--color-text);
+}
+
+/* Tablet and phone: stacked for readability. Desktop: three columns. */
+@media (min-width: 1100px) {
+  [data-slide-id="slide-02"] .content-sections {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  [data-slide-id="slide-02"] > p.slide__text:nth-of-type(1) { font-size: 20px; }
+  [data-slide-id="slide-02"] > p.slide__text:nth-of-type(2) { font-size: 18px; }
+  [data-slide-id="slide-02"] .content-sections { gap: 18px; padding-block-start: 22px; }
+  [data-slide-id="slide-02"] .content-section { padding: 20px 18px 22px; }
+  [data-slide-id="slide-02"] .content-section::before { inline-size: 38px; block-size: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slide-id="slide-02"] .content-section { transition: none; }
+}
+
+/* ===================== NAVIGATION — PHONE ROW (≤640px) =====================
+   Previous, counter and Next on one row so the bar stays one row tall.
+   Phone only: tablet and desktop navigation are unchanged. */
+@media (max-width: 640px) {
+  .app-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .app-nav .btn--primary,
+  .app-nav .btn--secondary {
+    min-block-size: 56px;
+    padding: 8px 10px;
+    font-size: 16px;
+    line-height: 1.25;
+    text-align: center;
   }
 
   .app-nav__counter {
     min-width: 76px;
+    gap: 6px;
+    font-size: 14px;
+  }
+
+  .app-nav__counter::after {
+    inline-size: 56px;
   }
 }
 
-@media (prefers-reduced-transparency: reduce) {
-  .app-nav,
-  .app-nav .btn {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: rgba(6, 30, 22, 0.94);
+/* ===================== SLIDE 3 — definition with glossary (approved plan) =====================
+   Scoped to slide 3 only. Desktop: definition and photo in one column, the five elements in the other.
+   Tablet and phone: one stacked column. The photo keeps its full aspect ratio (no crop, no frame). */
+.stage:has(> [data-slide-id="slide-03"]) [data-slide-id="slide-03"] .slide__image-figure {
+  inline-size: 100%;
+  margin: 0;
+}
+
+.stage:has(> [data-slide-id="slide-03"]) [data-slide-id="slide-03"] .slide__image {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: auto;
+  max-block-size: none;
+  margin-inline: 0;
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 1100px) {
+  .stage:has(> [data-slide-id="slide-03"]) [data-slide-id="slide-03"] .slide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--space-10, 3rem);
+  }
+
+  .stage:has(> [data-slide-id="slide-03"]) [data-slide-id="slide-03"] .slide > :not(.content-terms) {
+    grid-column: 1;
+  }
+
+  .stage:has(> [data-slide-id="slide-03"]) [data-slide-id="slide-03"] .content-terms {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: center;
+  }
+}
+
+@media (max-width: 1099px) {
+  .stage:has(> [data-slide-id="slide-03"]) [data-slide-id="slide-03"] .slide {
+    display: grid;
+    gap: var(--space-8);
+  }
+}
+
+/* ===================== SLIDE 4 — five importance points (approved plan) =====================
+   Scoped to slide 4 only. One open panel, no nested glass. Five rows with subtle hairline dividers
+   and a short emerald bar at the start of each row (bars and dividers stay quiet; the text leads).
+   The rows read as one list: equal padding for every row, last row without a divider. */
+.stage:has(> [data-slide-id="slide-04"]) [data-slide-id="slide-04"].slide > .slide__list {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  list-style: none;
+  gap: 0;
+  inline-size: 100%;
+  max-inline-size: 46rem;
+}
+
+.stage:has(> [data-slide-id="slide-04"]) [data-slide-id="slide-04"].slide > .slide__list::before,
+.stage:has(> [data-slide-id="slide-04"]) [data-slide-id="slide-04"].slide > .slide__list::after {
+  content: none;
+  display: none;
+}
+
+.stage:has(> [data-slide-id="slide-04"]) [data-slide-id="slide-04"].slide > .slide__list > li {
+  position: relative;
+  margin: 0;
+  padding-block: clamp(16px, 2.2vw, 22px);
+  padding-inline: 1.5rem 0;
+  border-block-end: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: clamp(20px, 1.7vw, 24px);
+  line-height: 1.7;
+}
+
+.stage:has(> [data-slide-id="slide-04"]) [data-slide-id="slide-04"].slide > .slide__list > li:last-child {
+  border-block-end: 0;
+}
+
+.stage:has(> [data-slide-id="slide-04"]) [data-slide-id="slide-04"].slide > .slide__list > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  inline-size: 0.75rem;
+  block-size: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  opacity: 0.6;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 640px) {
+  .stage:has(> [data-slide-id="slide-04"]) [data-slide-id="slide-04"].slide > .slide__list > li {
+    padding-block: 16px;
+    font-size: 20px;
+    line-height: 1.65;
+  }
+}
+
+/* Slide 4 desktop width (approved correction): at 1100px and up the five rows use the full inner panel width. */
+@media (min-width: 1100px) {
+  .stage:has(> [data-slide-id="slide-04"]) [data-slide-id="slide-04"].slide > .slide__list {
+    max-inline-size: none;
+  }
+}
+
+/* ===================== BACKGROUND — organic wave reference, ovC (approved) =====================
+   Applies while a content slide (2–18) is shown. The first slide is excluded, so its scene is unchanged.
+   The reference image sits under a 25% forest-green overlay, which keeps the emerald highlights.
+   Glass panels and text stay above the background and are not changed. */
+body:has([data-slide-id]:not([data-slide-id="slide-01"])) {
+  background-color: #061A13;
+  background-image: linear-gradient(rgba(6, 26, 19, 0.25), rgba(6, 26, 19, 0.25)), url("../assets/img/background-organic-wave.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+/* ===================== SLIDE 5 — rooted list (approved plan) =====================
+   Scoped to slide 5 only. One continuous RTL column: a thin emerald line on the start (right) edge,
+   a small node per point, no bullets. Points keep their original order and text. The reveal is a
+   short stagger (about 80 ms) and is removed under reduced motion. */
+.stage:has(> [data-slide-id="slide-05"]) [data-slide-id="slide-05"].slide > .slide__list[data-field="points"] {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  list-style: none;
+  gap: 0;
+  inline-size: 100%;
+  max-inline-size: 50rem;
+}
+
+.stage:has(> [data-slide-id="slide-05"]) [data-slide-id="slide-05"].slide > .slide__list[data-field="points"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0.6rem 0.6rem;
+  inset-inline-start: 7px;
+  inline-size: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, transparent, var(--color-accent) 12%, var(--color-accent) 88%, transparent);
+  opacity: 0.55;
+}
+
+.stage:has(> [data-slide-id="slide-05"]) [data-slide-id="slide-05"].slide > .slide__list[data-field="points"]::after {
+  content: none;
+  display: none;
+}
+
+.stage:has(> [data-slide-id="slide-05"]) [data-slide-id="slide-05"].slide > .slide__list[data-field="points"] > li {
+  position: relative;
+  margin: 0;
+  padding-block: clamp(14px, 1.8vw, 20px);
+  padding-inline: 2.5rem 0;
+  color: var(--color-text);
+  font-size: clamp(20px, 1.7vw, 24px);
+  line-height: 1.85;
+  animation: slide5-node-enter 520ms ease-out both;
+}
+
+.stage:has(> [data-slide-id="slide-05"]) [data-slide-id="slide-05"].slide > .slide__list[data-field="points"] > li:nth-child(2) { animation-delay: 80ms; }
+.stage:has(> [data-slide-id="slide-05"]) [data-slide-id="slide-05"].slide > .slide__list[data-field="points"] > li:nth-child(3) { animation-delay: 160ms; }
+.stage:has(> [data-slide-id="slide-05"]) [data-slide-id="slide-05"].slide > .slide__list[data-field="points"] > li:nth-child(4) { animation-delay: 240ms; }
+.stage:has(> [data-slide-id="slide-05"]) [data-slide-id="slide-05"].slide > .slide__list[data-field="points"] > li:nth-child(5) { animation-delay: 320ms; }
+
+.stage:has(> [data-slide-id="slide-05"]) [data-slide-id="slide-05"].slide > .slide__list[data-field="points"] > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 2px;
+  top: calc(0.92em - 6px);
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 50%;
+  background: var(--color-bg, #061a13);
+  border: 2px solid var(--color-accent);
+  box-sizing: border-box;
+}
+
+@keyframes slide5-node-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .stage:has(> [data-slide-id="slide-05"]) [data-slide-id="slide-05"].slide > .slide__list[data-field="points"] {
+    max-inline-size: none;
+  }
+
+  .stage:has(> [data-slide-id="slide-05"]) [data-slide-id="slide-05"].slide > .slide__list[data-field="points"] > li {
+    padding-block: 14px;
+    padding-inline-start: 2rem;
+    font-size: 20px;
+    line-height: 1.75;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .app-nav,
-  .app-nav .btn {
-    transition: none;
+  .stage:has(> [data-slide-id="slide-05"]) [data-slide-id="slide-05"].slide > .slide__list[data-field="points"] > li {
+    animation: none;
+  }
+}
+/* Slide 5 refinements (approved): centre the list on desktop; larger nodes on wide screens. */
+@media (min-width: 1100px) {
+  .stage:has(> [data-slide-id="slide-05"]) [data-slide-id="slide-05"].slide > .slide__list[data-field="points"] {
+    max-inline-size: 38rem;
+    margin-inline: auto;
   }
 }
 
-
-/* =========================================================
-   SLIDE ACTIVITIES — ENHANCED QUIZ DESIGN
-   Progress • Answer States • Results • Retry
-   ========================================================= */
-
-/* Progress container */
-.activity__progress {
-  display: grid;
-  gap: 10px;
-  margin: 0 0 22px;
-  padding: 16px 20px;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(220, 255, 236, 0.16);
-  border-radius: 18px;
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.07),
-    0 8px 24px rgba(0, 0, 0, 0.12);
+@media (min-width: 1280px) {
+  .stage:has(> [data-slide-id="slide-05"]) [data-slide-id="slide-05"].slide > .slide__list[data-field="points"] > li::before {
+    inset-inline-start: 1px;
+    top: calc(0.92em - 7px);
+    inline-size: 14px;
+    block-size: 14px;
+  }
+}
+/* Slide 5 introduction (approved Option 2): share the list's centred column on desktop. Title unchanged. */
+@media (min-width: 1100px) {
+  .stage:has(> [data-slide-id="slide-05"]) [data-slide-id="slide-05"].slide > .slide__text {
+    inline-size: 100%;
+    max-inline-size: 38rem;
+    margin-inline: auto;
+  }
+}
+/* ===================== SLIDE 6 — comparison (approved plan) =====================
+   Scoped to slide 6 only. Two equal columns on desktop: clean (right, read first) and polluted (left).
+   Thin, faint borders: emerald for clean, low-opacity ember for polluted. A hairline divider with a small
+   node sits between the panels. The discussion heading and questions share one centred column (max 46rem).
+   Questions keep their decimal numbering. Panels reveal once with a short stagger; reduced motion is respected. */
+.stage:has(> [data-slide-id="slide-06"]) [data-slide-id="slide-06"].slide > .activity > .media-pair {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 2.4vw, 32px);
+  inline-size: 100%;
 }
 
-.activity__progress-label {
+.stage:has(> [data-slide-id="slide-06"]) [data-slide-id="slide-06"].slide > .activity > .media-pair::before {
+  content: "";
+  position: absolute;
+  inset-block: 12% 12%;
+  inset-inline-start: 50%;
+  inline-size: 1px;
+  transform: translateX(-0.5px);
+  background: linear-gradient(to bottom, transparent, rgba(167, 216, 181, 0.32) 25%, rgba(167, 216, 181, 0.32) 75%, transparent);
+  pointer-events: none;
+}
+
+.stage:has(> [data-slide-id="slide-06"]) [data-slide-id="slide-06"].slide > .activity > .media-pair::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--color-accent);
+  background: var(--color-bg, #061a13);
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.stage:has(> [data-slide-id="slide-06"]) [data-slide-id="slide-06"].slide > .activity > .media-pair > .media-panel[data-role="clean"] {
+  border: 1px solid rgba(25, 200, 120, 0.28);
+}
+
+.stage:has(> [data-slide-id="slide-06"]) [data-slide-id="slide-06"].slide > .activity > .media-pair > .media-panel[data-role="polluted"] {
+  border: 1px solid rgba(214, 150, 60, 0.36);
+}
+
+.stage:has(> [data-slide-id="slide-06"]) [data-slide-id="slide-06"].slide > .activity > .media-pair > .media-panel:nth-child(1) {
+  animation: slide6-panel-enter 520ms ease-out both;
+}
+
+.stage:has(> [data-slide-id="slide-06"]) [data-slide-id="slide-06"].slide > .activity > .media-pair > .media-panel:nth-child(2) {
+  animation: slide6-panel-enter 520ms ease-out 120ms both;
+}
+
+.stage:has(> [data-slide-id="slide-06"]) [data-slide-id="slide-06"].slide > .activity > .discussion__heading,
+.stage:has(> [data-slide-id="slide-06"]) [data-slide-id="slide-06"].slide > .activity > .discussion__list {
+  inline-size: 100%;
+  max-inline-size: 46rem;
+  margin-inline: auto;
+}
+
+.stage:has(> [data-slide-id="slide-06"]) [data-slide-id="slide-06"].slide > .activity > .discussion__list {
+  padding-block-start: var(--space-4);
+  line-height: 1.8;
+}
+
+@keyframes slide6-panel-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tablet: two equal columns from 640 px. The divider stays, the node is kept small. */
+@media (min-width: 640px) and (max-width: 1099px) {
+  .stage:has(> [data-slide-id="slide-06"]) [data-slide-id="slide-06"].slide > .activity > .media-pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* Mobile: stacked panels, no divider or node. Clean panel first, then polluted. */
+@media (max-width: 639px) {
+  .stage:has(> [data-slide-id="slide-06"]) [data-slide-id="slide-06"].slide > .activity > .media-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .stage:has(> [data-slide-id="slide-06"]) [data-slide-id="slide-06"].slide > .activity > .media-pair::before,
+  .stage:has(> [data-slide-id="slide-06"]) [data-slide-id="slide-06"].slide > .activity > .media-pair::after {
+    content: none;
+    display: none;
+  }
+
+  .stage:has(> [data-slide-id="slide-06"]) [data-slide-id="slide-06"].slide > .activity > .discussion__list {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage:has(> [data-slide-id="slide-06"]) [data-slide-id="slide-06"].slide > .activity > .media-pair > .media-panel {
+    animation: none;
+  }
+}
+/* ===================== SLIDE 7 — pollution types (approved plan) =====================
+   Scoped to slide 7. 2×2 grid, centred, with thin emerald top accents (no icons). The air card carries
+   a decorative PM2.5 scale from 0 (start edge, right in RTL) to 70 µg/m³ with two distinct markers:
+   WHO guideline 5 and Pakistan 2025 average 67.3. No segments imply a safe or unsafe boundary.
+   The scale is aria-hidden; the description text already states both values. */
+[data-slide-id="slide-07"] .content-cards {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  align-items: start; /* every card keeps its natural content height */
+  inline-size: 100%;
+  max-inline-size: 52rem;
+}
+
+/* Desktop (≥1100px): air takes the left column and spans all three rows; water, soil and noise stack
+   in the right column (grid column 1 is the start edge, right in RTL). DOM order is unchanged:
+   water, air, soil, noise, so reading order and screen-reader order match the visual order. */
+@media (min-width: 1100px) {
+  [data-slide-id="slide-07"] .content-cards > li:nth-child(1) { grid-column: 1; grid-row: 1; }
+  [data-slide-id="slide-07"] .content-cards > li:nth-child(2) { grid-column: 2; grid-row: 1 / span 3; }
+  [data-slide-id="slide-07"] .content-cards > li:nth-child(3) { grid-column: 1; grid-row: 2; }
+  [data-slide-id="slide-07"] .content-cards > li:nth-child(4) { grid-column: 1; grid-row: 3; }
+}
+
+/* Tablet (640–1099px): water full width, air full width, then soil and noise side by side.
+   Soil sits in grid column 1 (right in RTL), noise in column 2 (left), matching reading order. */
+@media (min-width: 640px) and (max-width: 1099px) {
+  [data-slide-id="slide-07"] .content-cards > li:nth-child(1) { grid-column: 1 / -1; grid-row: 1; }
+  [data-slide-id="slide-07"] .content-cards > li:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  [data-slide-id="slide-07"] .content-cards > li:nth-child(3) { grid-column: 1; grid-row: 3; }
+  [data-slide-id="slide-07"] .content-cards > li:nth-child(4) { grid-column: 2; grid-row: 3; }
+  [data-slide-id="slide-07"] .content-cards { align-items: stretch; }
+}
+
+[data-slide-id="slide-07"] .content-card {
+  position: relative;
+  margin: 0;
+  padding: clamp(20px, 2.2vw, 28px);
+  border-radius: var(--glass-radius, 20px);
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 18px 40px rgba(0, 0, 0, 0.30);
+  display: grid;
+  align-content: start;
+  gap: var(--space-3, 12px);
+  animation: slide7-card-enter 520ms ease-out both;
+}
+
+[data-slide-id="slide-07"] .content-card::before {
+  content: "";
+  position: absolute;
+  inset-inline: 24px;
+  inset-block-start: 0;
+  block-size: 2px;
+  border-radius: 0 0 2px 2px;
+  background: var(--color-accent);
+  opacity: 0.55;
+}
+
+[data-slide-id="slide-07"] .content-card:nth-child(2) { animation-delay: 80ms; }
+[data-slide-id="slide-07"] .content-card:nth-child(3) { animation-delay: 160ms; }
+[data-slide-id="slide-07"] .content-card:nth-child(4) { animation-delay: 240ms; }
+
+[data-slide-id="slide-07"] .content-card__title {
+  margin: 0;
+  color: var(--color-text);
+}
+
+[data-slide-id="slide-07"] .content-card__text {
+  margin: 0;
+  color: var(--color-text);
+  line-height: 1.8;
+}
+
+/* PM2.5 scale (air card only). Anchors use physical right so 0 sits on the right in RTL. */
+[data-slide-id="slide-07"] .pm-scale {
+  margin-block-start: var(--space-2, 8px);
+  padding-block-start: 74px;
+  padding-block-end: 4px;
+  position: relative;
+}
+
+[data-slide-id="slide-07"] .pm-scale__track {
+  position: relative;
+  block-size: 2px;
+  border-radius: 2px;
+  background: rgba(167, 216, 181, 0.28);
+}
+
+[data-slide-id="slide-07"] .pm-scale__marker {
+  position: absolute;
+  inset-block-start: 50%;
+  inline-size: 0;
+  block-size: 0;
+  right: calc(var(--pm) / 70 * 100%);
+  animation: slide7-marker-in 420ms ease-out 260ms both;
+}
+
+[data-slide-id="slide-07"] .pm-scale__marker--pakistan {
+  right: auto;
+  left: calc(100% - var(--pm) / 70 * 100%);
+}
+
+[data-slide-id="slide-07"] .pm-scale__marker::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -6px;
+  inset-block-start: -6px;
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+[data-slide-id="slide-07"] .pm-scale__marker--who::before {
+  background: var(--color-bg, #061a13);
+  border: 2px solid var(--color-text);
+}
+
+[data-slide-id="slide-07"] .pm-scale__marker--pakistan::before {
+  background: var(--color-incorrect-on-dark, #d9955a);
+  border: 2px solid var(--color-incorrect-on-dark, #d9955a);
+}
+
+[data-slide-id="slide-07"] .pm-scale__value,
+[data-slide-id="slide-07"] .pm-scale__name {
+  position: absolute;
+  white-space: nowrap;
+  display: block;
+}
+
+[data-slide-id="slide-07"] .pm-scale__name {
+  inset-block-end: 14px;
+}
+
+[data-slide-id="slide-07"] .pm-scale__value {
+  inset-block-end: 38px;
+}
+
+[data-slide-id="slide-07"] .pm-scale__value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1;
+}
+
+[data-slide-id="slide-07"] .pm-scale__name {
+  font-size: 18px;
+  color: var(--color-text-muted);
+  line-height: 1.2;
+}
+
+/* Who label sits to the left of its marker (ends at the dot); Pakistan label sits to the right of its dot. */
+[data-slide-id="slide-07"] .pm-scale__marker--who .pm-scale__value,
+[data-slide-id="slide-07"] .pm-scale__marker--who .pm-scale__name {
+  right: 12px;
+  text-align: right;
+}
+
+[data-slide-id="slide-07"] .pm-scale__marker--pakistan .pm-scale__value,
+[data-slide-id="slide-07"] .pm-scale__marker--pakistan .pm-scale__name {
+  left: 12px;
+  text-align: left;
+}
+
+[data-slide-id="slide-07"] .pm-scale__bounds {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  color: #E7F8EC;
-  font-size: 0.95rem;
-  font-weight: 700;
+  margin-block-start: 14px;
+  font-size: 18px;
+  color: var(--color-text-muted);
 }
 
-.activity__progress-track {
-  width: 100%;
-  height: 7px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 99px;
+@keyframes slide7-card-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.activity__progress-fill {
-  display: block;
-  width: 0;
-  height: 100%;
-  background: linear-gradient(90deg, #19C878, #8BE9AE);
-  border-radius: inherit;
-  box-shadow: 0 0 14px rgba(25, 200, 120, 0.4);
-  transition: width 350ms ease;
+@keyframes slide7-marker-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-/* Question cards */
-.activity__row {
-  position: relative;
-  padding: 22px;
-  background:
-    linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.075),
-      rgba(255, 255, 255, 0.025)
-    );
-  border: 1px solid rgba(220, 255, 236, 0.20);
-  border-radius: 22px;
-  backdrop-filter: blur(24px) saturate(155%);
-  -webkit-backdrop-filter: blur(24px) saturate(155%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    0 10px 28px rgba(0, 0, 0, 0.16);
-  transition:
-    border-color 250ms ease,
-    background 250ms ease,
-    box-shadow 250ms ease,
-    transform 250ms ease;
+/* Tablet: two columns continue down to 640 px; mobile below 640 stacks the cards. */
+@media (max-width: 639px) {
+  [data-slide-id="slide-07"] .content-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
 }
 
-.activity__row.is-answered {
-  border-color: rgba(101, 217, 154, 0.42);
-  background:
-    linear-gradient(
-      135deg,
-      rgba(25, 200, 120, 0.10),
-      rgba(255, 255, 255, 0.025)
-    );
-}
+/* Narrow cards (up to 1099 px, where cards are about 260–290 px wide): the two marker labels would collide
+   on one line, so the Pakistan label sits in a row above the WHO label. */
+@media (max-width: 1099px) {
+  [data-slide-id="slide-07"] .pm-scale {
+    padding-block-start: 96px;
+  }
 
-/* Answer options */
-.activity__options {
-  gap: 12px;
-}
+  [data-slide-id="slide-07"] .pm-scale__marker--pakistan .pm-scale__value {
+    inset-block-end: 60px;
+  }
 
-.activity__options label {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 48px;
-  padding: 12px 16px;
-  color: #E7F8EC;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(220, 255, 236, 0.16);
-  border-radius: 15px;
-  cursor: pointer;
-  transition:
-    background 200ms ease,
-    border-color 200ms ease,
-    box-shadow 200ms ease,
-    transform 200ms ease;
-}
-
-.activity__options label:has(input:checked) {
-  background: rgba(25, 200, 120, 0.13);
-  border-color: rgba(101, 217, 154, 0.65);
-  box-shadow:
-    inset 0 0 0 1px rgba(101, 217, 154, 0.10),
-    0 0 18px rgba(25, 200, 120, 0.09);
-}
-
-@media (hover: hover) {
-  .activity__options label:hover {
-    background: rgba(25, 200, 120, 0.09);
-    border-color: rgba(101, 217, 154, 0.42);
-    transform: translateY(-2px);
+  [data-slide-id="slide-07"] .pm-scale__marker--pakistan .pm-scale__name {
+    inset-block-end: 36px;
   }
 }
 
-/* Correct and incorrect answer states */
-.activity__row.is-correct {
-  border-color: rgba(101, 217, 154, 0.75);
-  box-shadow:
-    inset 0 0 0 1px rgba(101, 217, 154, 0.12),
-    0 0 24px rgba(25, 200, 120, 0.12);
-}
-
-.activity__row.is-incorrect {
-  border-color: rgba(255, 130, 130, 0.65);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 130, 130, 0.10),
-    0 0 22px rgba(255, 90, 90, 0.09);
-}
-
-.activity__mark,
-.activity__reveal {
-  animation: activity-feedback-in 300ms ease both;
-}
-
-@keyframes activity-feedback-in {
-  from {
-    opacity: 0;
-    transform: translateY(7px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Result area */
-.activity__result {
-  padding: 18px 22px;
-  color: #E7F8EC;
-  background: rgba(25, 200, 120, 0.09);
-  border: 1px solid rgba(101, 217, 154, 0.30);
-  border-radius: 18px;
-  text-align: center;
-  font-weight: 800;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-}
-
-/* Retry button */
-.activity__retry {
-  min-height: 46px;
-  padding: 11px 22px;
-  color: #EFFFF4;
-  background: rgba(255, 255, 255, 0.055);
-  border: 1px solid rgba(101, 217, 154, 0.42);
-  border-radius: 15px;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    background 220ms ease,
-    border-color 220ms ease,
-    box-shadow 220ms ease,
-    transform 220ms ease;
-}
-
-@media (hover: hover) {
-  .activity__retry:hover {
-    background: rgba(25, 200, 120, 0.15);
-    border-color: rgba(101, 217, 154, 0.75);
-    box-shadow: 0 0 20px rgba(25, 200, 120, 0.12);
-    transform: translateY(-2px);
-  }
-}
-
-.activity__retry:active {
-  transform: scale(0.97);
-}
-
-.activity__retry:focus-visible {
-  outline: 2px solid #65D99A;
-  outline-offset: 4px;
-}
-
-/* Mobile layout */
-@media (max-width: 767px) {
-  .activity__progress {
-    padding: 14px 16px;
-    border-radius: 16px;
-  }
-
-  .activity__row {
-    padding: 16px;
-    border-radius: 18px;
-  }
-
-  .activity__options label {
-    min-height: 46px;
-    padding: 11px 13px;
-  }
-
-  .activity__result {
-    padding: 15px;
-  }
-}
-
-/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
-  .activity__progress-fill,
-  .activity__row,
-  .activity__options label,
-  .activity__retry {
-    transition: none;
-  }
-
-  .activity__mark,
-  .activity__reveal {
+  [data-slide-id="slide-07"] .content-card,
+  [data-slide-id="slide-07"] .pm-scale__marker {
     animation: none;
   }
 }
 
-@media (prefers-reduced-transparency: reduce) {
-  .activity__progress,
-  .activity__row,
-  .activity__retry {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: rgba(6, 30, 22, 0.96);
+/* ===================== SLIDE 8 — matching activity (approved baseline refinements) =====================
+   Scoped to slide 8 only. Images keep their natural 16:9 ratio (no crop, no stretch). Options form a
+   horizontal row on desktop and a balanced 2×2 grid on tablet and mobile. Global .activity__* rules are not changed. */
+[data-slide-id="slide-08"] .activity__image {
+  display: block;
+  inline-size: auto;
+  max-inline-size: 100%;
+  block-size: auto;
+  max-block-size: 240px;
+  aspect-ratio: auto;
+  object-fit: contain;
+  margin-inline-start: 0;
+  margin-inline-end: auto;
+}
+
+[data-slide-id="slide-08"] .activity__option {
+  display: flex;
+}
+
+[data-slide-id="slide-08"] .activity__option label {
+  justify-content: center;
+  align-items: center;
+  block-size: 100%;
+  inline-size: 100%;
+  min-inline-size: 0;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (min-width: 640px) and (max-width: 1099px) {
+  [data-slide-id="slide-08"] .activity__image {
+    max-block-size: 200px;
+  }
+
+  [data-slide-id="slide-08"] .activity__options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+@media (max-width: 639px) {
+  [data-slide-id="slide-08"] .activity__image {
+    max-block-size: 180px;
+  }
 
-/* ========================================
-   LIQUID GLASS — MISSING SLIDE CARDS
-   Slides: 2, 3, 13, 14, 15, 18
-   ======================================== */
+  [data-slide-id="slide-08"] .activity__options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
 
-/* Target only the missing content containers */
-.stage:has(> [data-slide-id="slide-02"]) .content-section,
+  [data-slide-id="slide-08"] .activity__option label {
+    padding-inline: var(--space-3);
+  }
+}
 
-.stage:has(> [data-slide-id="slide-03"]) .content-term,
+/* Slide 8 only: a selected option in a row answered incorrectly gets a restrained ember treatment
+   instead of the solid green used for correct answers. Text contrast on #6B3D1C is about 8.5:1. */
+[data-slide-id="slide-08"] .activity__row.is-incorrect .activity__option input:checked + label {
+  background: #6B3D1C;
+  border-color: var(--color-incorrect-on-dark);
+  color: var(--color-text);
+}
 
-.stage:has(> [data-slide-id="slide-13"]) .slide__text,
-
-.stage:has(> [data-slide-id="slide-14"]) .content-step,
-
-.stage:has(> [data-slide-id="slide-15"]) :is(.content-goals, .content-role),
-
-.stage:has(> [data-slide-id="slide-18"]) .slide__text {
+/* Slide 8 only: checked answers carry a symbol, not just colour. A small badge sits on the top
+   inline-start corner of the selected pill (overlapping its border, never the Arabic text), so pill
+   size, alignment and the reading order are unchanged. Correct = check mark, incorrect = cross. */
+[data-slide-id="slide-08"] .activity__row.is-correct .activity__option input:checked + label,
+[data-slide-id="slide-08"] .activity__row.is-incorrect .activity__option input:checked + label {
   position: relative;
-  isolation: isolate;
-
-  padding: var(--space-6);
-
-  border: 1px solid var(--glass-edge);
-  border-radius: var(--glass-radius);
-
-  background:
-    linear-gradient(
-      160deg,
-      rgba(255, 255, 255, 0.09) 0%,
-      rgba(255, 255, 255, 0.03) 38%,
-      rgba(255, 255, 255, 0) 100%
-    ),
-    radial-gradient(
-      ellipse 80% 50% at 10% 100%,
-      var(--glass-lime-light),
-      transparent 65%
-    ),
-    linear-gradient(
-      180deg,
-      var(--glass-emerald-fill),
-      var(--glass-forest-fill)
-    );
-
-  backdrop-filter: blur(var(--glass-blur)) saturate(165%);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(165%);
-
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.30),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.24),
-    0 0 0 1px rgba(120, 255, 180, 0.06),
-    0 12px 36px rgba(0, 0, 0, 0.28);
-
-  transition:
-    border-color 260ms ease,
-    box-shadow 260ms ease;
 }
 
-/* Consistent spacing between cards */
-.stage:has(> [data-slide-id="slide-02"]) .content-sections,
-.stage:has(> [data-slide-id="slide-03"]) .content-terms,
-.stage:has(> [data-slide-id="slide-14"]) .content-steps {
-  gap: var(--space-4);
+[data-slide-id="slide-08"] .activity__row.is-correct .activity__option input:checked + label::after,
+[data-slide-id="slide-08"] .activity__row.is-incorrect .activity__option input:checked + label::after {
+  position: absolute;
+  inset-block-start: -8px;
+  inset-inline-start: -8px;
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: 50%;
+  border: 2px solid #061A13;
+  background: #061A13;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  pointer-events: none;
 }
 
-/* Preserve ordered-list numbering */
-.stage:has(> [data-slide-id="slide-14"]) .content-step {
-  padding-inline-start: var(--space-6);
+[data-slide-id="slide-08"] .activity__row.is-correct .activity__option input:checked + label::after {
+  content: "\2713";
+  color: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
-/* Slide 15: keep both columns aligned */
-.stage:has(> [data-slide-id="slide-15"]) .content-columns {
+[data-slide-id="slide-08"] .activity__row.is-incorrect .activity__option input:checked + label::after {
+  content: "\2715";
+  color: var(--color-incorrect-on-dark);
+  border-color: var(--color-incorrect-on-dark);
+}
+
+/* Slide 9 only. Environment and health columns: one column on phones, equal-height pair on tablets,
+   1fr / 1.3fr on desktop (capped and centred). Body keeps the existing t-body size (18px minimum).
+   The health card gets a stronger emerald border. The scientific caveat is set apart, still inside its health point. */
+[data-slide-id="slide-09"] .content-columns {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
   align-items: stretch;
 }
 
-.stage:has(> [data-slide-id="slide-15"]) :is(.content-goals, .content-role) {
-  display: grid;
+@media (min-width: 640px) {
+  [data-slide-id="slide-09"] .content-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+@media (min-width: 1100px) {
+  [data-slide-id="slide-09"] .content-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    max-inline-size: 1200px;
+    margin-inline: auto;
+  }
+}
+
+[data-slide-id="slide-09"] .content-column {
+  block-size: 100%;
   align-content: start;
-  gap: var(--space-3);
-  padding-inline-start: var(--space-8);
 }
 
-/* Subtle hover refinement */
-@media (hover: hover) {
-  .stage:has(> [data-slide-id="slide-02"]) .content-section:hover,
-  .stage:has(> [data-slide-id="slide-03"]) .content-term:hover,
-  .stage:has(> [data-slide-id="slide-13"]) .slide__text:hover,
-  .stage:has(> [data-slide-id="slide-14"]) .content-step:hover,
-  .stage:has(> [data-slide-id="slide-15"]) :is(.content-goals, .content-role):hover,
-  .stage:has(> [data-slide-id="slide-18"]) .slide__text:hover {
-    border-color: var(--glass-edge-hot);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.40),
-      0 0 28px rgba(25, 200, 120, 0.14),
-      0 18px 42px rgba(0, 0, 0, 0.34);
+.stage:has(> [data-slide-id="slide-09"]) [data-slide-id="slide-09"] .content-column:nth-child(2) {
+  border-color: color-mix(in srgb, var(--color-accent) 58%, transparent);
+}
+
+@media (max-width: 639px) {
+  [data-slide-id="slide-09"] .slide__title {
+    padding-inline: var(--space-6);
   }
 }
 
-/* Accessibility: reduced transparency */
-@media (prefers-reduced-transparency: reduce) {
-  .stage:has(> [data-slide-id="slide-02"]) .content-section,
-  .stage:has(> [data-slide-id="slide-03"]) .content-term,
-  .stage:has(> [data-slide-id="slide-13"]) .slide__text,
-  .stage:has(> [data-slide-id="slide-14"]) .content-step,
-  .stage:has(> [data-slide-id="slide-15"]) :is(.content-goals, .content-role),
-  .stage:has(> [data-slide-id="slide-18"]) .slide__text {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: var(--glass-forest-fill);
+[data-slide-id="slide-09"] .slide__list {
+  line-height: 1.8;
+  margin: 0;
+}
+
+[data-slide-id="slide-09"] .slide__caveat {
+  display: block;
+  margin-block-start: var(--space-2);
+  padding-inline-start: var(--space-3);
+  border-inline-start: 2px solid var(--color-accent-on-dark);
+  color: var(--color-text-muted);
+  font-size: 18px;
+}
+
+/* Slide 10 only. Six challenge tiles: one column on phones, two on tablets, three on desktop (1200px cap).
+   RTL grid order: item 1 at the top right, then leftwards. Tiles are plain text with one emerald inline-start rule. */
+[data-slide-id="slide-10"] .slide__challenges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: stretch;
+  line-height: 1.8;
+}
+
+@media (min-width: 640px) {
+  [data-slide-id="slide-10"] .slide__challenges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
   }
 }
 
-/* Accessibility: reduced motion */
+@media (min-width: 1100px) {
+  [data-slide-id="slide-10"] .slide__challenges {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-inline-size: 1200px;
+    margin-inline: auto;
+  }
+}
+
+[data-slide-id="slide-10"] .slide__challenge {
+  position: relative;
+  margin: 0;
+  padding: var(--space-5) var(--space-5) var(--space-5) var(--space-5);
+  border: 1px solid var(--slide-card-border);
+  border-radius: var(--glass-radius);
+  background: var(--slide-card-fill);
+  backdrop-filter: blur(var(--slide-card-blur)) saturate(130%);
+  -webkit-backdrop-filter: blur(var(--slide-card-blur)) saturate(130%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 28px rgba(0, 0, 0, 0.16);
+}
+
+@media (max-width: 639px) {
+  [data-slide-id="slide-10"] .slide__title {
+    padding-inline: var(--space-6);
+  }
+}
+
+/* Slide 10 only: straight emerald accent, a short bar set inside the tile's inline-start edge.
+   It sits in the 20px padding gap, clear of the Arabic text. */
+[data-slide-id="slide-10"] .slide__challenge::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--space-4);
+  inset-inline-start: var(--space-3);
+  inline-size: 3px;
+  border-radius: 2px;
+  background: var(--color-accent-on-dark);
+  pointer-events: none;
+}
+
+/* Slide 11 only. The slide grid holds: title, role list (points), sorting block (in DOM order).
+   Phone: one column, open role list with thin dividers, cards stacked.
+   Tablet: full-width role list, sorting cards in a 2x2 grid.
+   Desktop: centred two columns. Role list on the right (RTL column 1), sorting heading and 2x2 grid on the left. */
+[data-slide-id="slide-11"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-slide-id="slide-11"] .content-sorting {
+  padding-block-end: 120px;
+}
+
+[data-slide-id="slide-11"] > .slide__title {
+  grid-column: 1 / -1;
+}
+
+[data-slide-id="slide-11"] .content-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.stage:has(> [data-slide-id="slide-11"]) [data-slide-id="slide-11"] > .slide__list {
+  margin: 0;
+  max-inline-size: none;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  line-height: 1.8;
+}
+
+.stage:has(> [data-slide-id="slide-11"]) [data-slide-id="slide-11"] > .slide__list::before,
+.stage:has(> [data-slide-id="slide-11"]) [data-slide-id="slide-11"] > .slide__list::after {
+  content: none;
+  display: none;
+}
+
+.stage:has(> [data-slide-id="slide-11"]) [data-slide-id="slide-11"] > .slide__list > li {
+  position: static;
+  margin: 0;
+  padding: var(--space-3) 0;
+  background: none;
+  border: 0;
+  border-block-end: 1px solid var(--color-border);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.stage:has(> [data-slide-id="slide-11"]) [data-slide-id="slide-11"] > .slide__list > li:last-child {
+  border-block-end: 0;
+}
+
+[data-slide-id="slide-11"] .content-card__title.t-body {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--color-accent-on-dark);
+}
+
+[data-slide-id="slide-11"] .content-card__text {
+  line-height: 1.8;
+}
+
+@media (max-width: 639px) {
+  [data-slide-id="slide-11"] > .slide__title {
+    padding-inline: var(--space-6);
+  }
+}
+
+@media (min-width: 640px) {
+  [data-slide-id="slide-11"] .content-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+@media (min-width: 1100px) {
+  [data-slide-id="slide-11"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-8);
+    align-items: start;
+    max-inline-size: 1200px;
+    margin-inline: auto;
+  }
+  [data-slide-id="slide-11"] .content-sorting {
+    padding-block-end: 0;
+  }
+  [data-slide-id="slide-11"] .content-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  [data-slide-id="slide-11"] .content-card__title.t-body {
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 1920px) {
+  [data-slide-id="slide-11"] .content-card__title.t-body {
+    font-size: 24px;
+  }
+}
+
+/* Slide 12 only. Scenario, image, discussion heading and questions in one grid (DOM order kept).
+   Phone: single column. Tablet: scenario on top, image left, heading and questions right.
+   Desktop: centred 1200px block, image right (1.2fr), discussion left (1fr). */
+[data-slide-id="slide-12"] .activity--discussion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  padding-block-end: 120px;
+}
+
+[data-slide-id="slide-12"] .discussion__scenario.t-h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+[data-slide-id="slide-12"] .discussion__figure {
+  margin: 0;
+}
+
+[data-slide-id="slide-12"] .discussion__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  max-block-size: 260px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.stage:has(> [data-slide-id="slide-12"]) [data-slide-id="slide-12"] .discussion__heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-accent-on-dark);
+}
+
+.stage:has(> [data-slide-id="slide-12"]) [data-slide-id="slide-12"] .discussion__list {
+  margin: 0;
+  padding-inline-start: var(--space-6);
+  display: grid;
+  gap: 12px;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+@media (min-width: 640px) and (max-width: 1099px) {
+  [data-slide-id="slide-12"] .activity--discussion {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+    padding-block-end: 0;
+  }
+  [data-slide-id="slide-12"] .discussion__scenario.t-h2 {
+    grid-column: 1 / -1;
+  }
+  [data-slide-id="slide-12"] .discussion__figure {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+  }
+  .stage:has(> [data-slide-id="slide-12"]) [data-slide-id="slide-12"] .discussion__heading {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 24px;
+  }
+  .stage:has(> [data-slide-id="slide-12"]) [data-slide-id="slide-12"] .discussion__list {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}
+
+@media (min-width: 1100px) {
+  [data-slide-id="slide-12"] .activity--discussion {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: var(--space-8);
+    max-inline-size: 1200px;
+    margin-inline: auto;
+    padding-block-end: 0;
+  }
+  [data-slide-id="slide-12"] .discussion__scenario.t-h2 {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: clamp(26px, calc(1.4vw + 10px), 34px);
+  }
+  [data-slide-id="slide-12"] .discussion__figure {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+  }
+  .stage:has(> [data-slide-id="slide-12"]) [data-slide-id="slide-12"] .discussion__heading {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 26px;
+  }
+  .stage:has(> [data-slide-id="slide-12"]) [data-slide-id="slide-12"] .discussion__list {
+    grid-column: 2;
+    grid-row: 3;
+  }
+}
+
+@media (min-width: 1280px) {
+  .stage:has(> [data-slide-id="slide-12"]) [data-slide-id="slide-12"] .discussion__list {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .stage:has(> [data-slide-id="slide-12"]) [data-slide-id="slide-12"] .discussion__list {
+    font-size: 24px;
+  }
+}
+
+/* Slide 13 only. Initiative introduction: title, subtitle, problem panel, solution panel.
+   Phone, 768 and 1024: stacked. 1100+: two equal columns. 1100+: centred 1200px block.
+   RTL: problem is column 1 (right), solution column 2 (left). */
+.stage:has(> [data-slide-id="slide-13"]) [data-slide-id="slide-13"] {
+  gap: var(--space-6);
+}
+
+.stage:has(> [data-slide-id="slide-13"]) [data-slide-id="slide-13"] .slide__title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.stage:has(> [data-slide-id="slide-13"]) [data-slide-id="slide-13"] .slide__subtitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-accent-on-dark);
+}
+
+.stage:has(> [data-slide-id="slide-13"]) [data-slide-id="slide-13"] .slide__text {
+  position: relative;
+  margin: 0;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--glass-radius);
+  background: var(--slide-card-fill);
+  backdrop-filter: var(--slide-card-blur);
+  -webkit-backdrop-filter: var(--slide-card-blur);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--color-text);
+}
+
+.stage:has(> [data-slide-id="slide-13"]) [data-slide-id="slide-13"] .slide__text[data-field="solution"] {
+  border-color: color-mix(in srgb, var(--color-accent) 58%, transparent);
+}
+
+.stage:has(> [data-slide-id="slide-13"]) [data-slide-id="slide-13"] .slide__text[data-field="solution"]::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--space-4);
+  inset-inline-start: 0;
+  inline-size: 3px;
+  background: var(--color-accent-on-dark);
+}
+
+@media (min-width: 1100px) {
+  .stage:has(> [data-slide-id="slide-13"]) [data-slide-id="slide-13"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-8);
+    align-items: stretch;
+  }
+  .stage:has(> [data-slide-id="slide-13"]) [data-slide-id="slide-13"] .slide__title,
+  .stage:has(> [data-slide-id="slide-13"]) [data-slide-id="slide-13"] .slide__subtitle {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1100px) {
+  .stage:has(> [data-slide-id="slide-13"]) [data-slide-id="slide-13"] {
+    max-inline-size: 1200px;
+    margin-inline: auto;
+  }
+  .stage:has(> [data-slide-id="slide-13"]) [data-slide-id="slide-13"] .slide__title {
+    font-size: 40px;
+  }
+  .stage:has(> [data-slide-id="slide-13"]) [data-slide-id="slide-13"] .slide__subtitle {
+    font-size: 26px;
+  }
+  .stage:has(> [data-slide-id="slide-13"]) [data-slide-id="slide-13"] .slide__text {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .stage:has(> [data-slide-id="slide-13"]) [data-slide-id="slide-13"] .slide__title {
+    font-size: 44px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .stage:has(> [data-slide-id="slide-13"]) [data-slide-id="slide-13"] .slide__title {
+    font-size: 48px;
+  }
+  .stage:has(> [data-slide-id="slide-13"]) [data-slide-id="slide-13"] .slide__subtitle {
+    font-size: 34px;
+  }
+  .stage:has(> [data-slide-id="slide-13"]) [data-slide-id="slide-13"] .slide__text {
+    font-size: 24px;
+  }
+}
+
+/* Slide 13 only: darker tint behind the solution panel so body text reaches 4.5:1 over the glow. */
+.stage:has(> [data-slide-id="slide-13"]) [data-slide-id="slide-13"] .slide__text[data-field="solution"] {
+  background: linear-gradient(color-mix(in srgb, #06241A 35%, transparent), color-mix(in srgb, #06241A 35%, transparent)), var(--slide-card-fill);
+}
+
+/* Slide 13 only, phone: content starts exactly 16px from each viewport edge.
+   App area inline padding is removed while this slide is shown, the stage keeps its 16px
+   padding (--space-4) and drops its 1px side borders, so the slide sits at 16px. */
+@media (max-width: 767px) {
+  .app-main:has(.stage > [data-slide-id="slide-13"]) {
+    padding-inline: 0;
+  }
+  .app-main .stage:has(> [data-slide-id="slide-13"]) {
+    padding-inline: var(--space-4);
+    border-inline-width: 0;
+  }
+  .stage:has(> [data-slide-id="slide-13"]) [data-slide-id="slide-13"] {
+    padding-block-end: 120px;
+  }
+}
+
+/* Slide 13 only: 640-1099 stacked, centred, capped at 640px so lines stay readable. */
+@media (min-width: 640px) and (max-width: 1099px) {
+  .stage:has(> [data-slide-id="slide-13"]) [data-slide-id="slide-13"] {
+    max-inline-size: 640px;
+    margin-inline: auto;
+  }
+}
+
+/* Slide 14 only: four-stage recycling journey. Phones: steps and controls only (no scene, no image). */
+[data-slide-id="slide-14"] .recycling {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+[data-slide-id="slide-14"] .recycling__scene {
+  display: none;
+}
+
+[data-slide-id="slide-14"] .recycling__progress {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+}
+
+[data-slide-id="slide-14"] .recycling__segment {
+  block-size: 4px;
+  border-radius: 2px;
+  background: var(--color-border-strong);
+  transition: background-color 280ms ease;
+}
+
+[data-slide-id="slide-14"] .recycling__segment.is-done {
+  background: var(--color-accent-on-dark);
+}
+
+[data-slide-id="slide-14"] .recycling__steps {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-slide-id="slide-14"] .recycling__step {
+  margin: 0;
+}
+
+[data-slide-id="slide-14"] .recycling__button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  inline-size: 100%;
+  padding: var(--space-5) var(--space-6);
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--glass-radius);
+  background: var(--slide-card-fill);
+  color: var(--color-text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+[data-slide-id="slide-14"] .recycling__button:focus-visible {
+  outline: 2px solid var(--color-accent-on-dark);
+  outline-offset: 3px;
+}
+
+[data-slide-id="slide-14"] .recycling__step.is-active .recycling__button {
+  border-color: color-mix(in srgb, var(--color-accent) 70%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 12%, var(--slide-card-fill));
+}
+
+[data-slide-id="slide-14"] .recycling__num {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--color-accent-on-dark);
+  color: var(--color-accent-on-dark);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.stage:has(> [data-slide-id="slide-14"]) [data-slide-id="slide-14"] .recycling__step-title {
+  display: block;
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-accent-on-dark);
+}
+
+.stage:has(> [data-slide-id="slide-14"]) [data-slide-id="slide-14"] .recycling__step-desc {
+  display: block;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--color-text);
+}
+
+.stage:has(> [data-slide-id="slide-14"]) [data-slide-id="slide-14"] .recycling__safety {
+  margin: 0;
+  padding-inline-start: var(--space-4);
+  border-inline-start: 2px solid var(--color-accent-on-dark);
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--color-text-muted);
+}
+
+.stage:has(> [data-slide-id="slide-14"]) [data-slide-id="slide-14"] .recycling__scene {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+[data-slide-id="slide-14"] .recycling__figure {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease;
+}
+
+[data-slide-id="slide-14"] .recycling__figure.is-current {
+  opacity: 1;
+}
+
+[data-slide-id="slide-14"] .recycling__image {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .stage:has(> [data-slide-id="slide-02"]) .content-section,
-  .stage:has(> [data-slide-id="slide-03"]) .content-term,
-  .stage:has(> [data-slide-id="slide-13"]) .slide__text,
-  .stage:has(> [data-slide-id="slide-14"]) .content-step,
-  .stage:has(> [data-slide-id="slide-15"]) :is(.content-goals, .content-role),
-  .stage:has(> [data-slide-id="slide-18"]) .slide__text {
+  [data-slide-id="slide-14"] .recycling__figure {
     transition: none;
   }
+}
+
+/* Slide 14: phone gutters 16px from the viewport edge, same method as Slide 13. */
+@media (max-width: 767px) {
+  .app-main:has(.stage > [data-slide-id="slide-14"]) {
+    padding-inline: 0;
+  }
+  .app-main .stage:has(> [data-slide-id="slide-14"]) {
+    padding-inline: var(--space-4);
+    border-inline-width: 0;
+  }
+}
+
+/* Slide 14: 768-1023 stacks (scene above steps) so each step keeps a readable width. */
+@media (min-width: 768px) {
+  [data-slide-id="slide-14"] .recycling__scene {
+    display: block;
+    position: relative;
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    grid-column: 1;
+    grid-row: 1;
+  }
+  [data-slide-id="slide-14"] .recycling__progress {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  [data-slide-id="slide-14"] .recycling__steps {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}
+
+/* Slide 14: 1024+ split. Steps on the right (column 1 in RTL), scene on the left. */
+@media (min-width: 1024px) {
+  [data-slide-id="slide-14"] .recycling {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-8);
+  }
+  [data-slide-id="slide-14"] .recycling__scene {
+    aspect-ratio: 5 / 4;
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: start;
+    position: sticky;
+    top: var(--space-6);
+  }
+  [data-slide-id="slide-14"] .recycling__progress {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  [data-slide-id="slide-14"] .recycling__steps {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+
+@media (min-width: 1280px) {
+  [data-slide-id="slide-14"] .recycling__scene {
+    aspect-ratio: 1 / 1;
+  }
+  [data-slide-id="slide-14"] .recycling__steps {
+    gap: var(--space-3);
+  }
+}
+
+@media (min-width: 1100px) {
+  [data-slide-id="slide-14"] .recycling {
+    max-inline-size: 1200px;
+    margin-inline: auto;
+  }
+  .stage:has(> [data-slide-id="slide-14"]) [data-slide-id="slide-14"] .recycling__step-title {
+    font-size: 24px;
+  }
+  .stage:has(> [data-slide-id="slide-14"]) [data-slide-id="slide-14"] .recycling__step-desc {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .stage:has(> [data-slide-id="slide-14"]) [data-slide-id="slide-14"] .recycling__step-desc {
+    font-size: 24px;
+  }
+}
+
+/* Slide 14 experiment (desktop 1280+): scene full width on top, four stage cards in a 2x2 grid below. */
+@media (min-width: 1280px) {
+  [data-slide-id="slide-14"] .recycling {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+    max-inline-size: 1200px;
+    margin-inline: auto;
+    align-items: start;
+  }
+  [data-slide-id="slide-14"] .recycling__scene {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    aspect-ratio: 2 / 1;
+    align-self: stretch;
+    position: relative;
+    top: auto;
+  }
+  [data-slide-id="slide-14"] .recycling__progress {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  [data-slide-id="slide-14"] .recycling__steps {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+  [data-slide-id="slide-14"] .recycling__button {
+    block-size: 100%;
+  }
+  /* Keep the last card and safety note clear of the fixed bottom navigation at scroll end. */
+  [data-slide-id="slide-14"] {
+    padding-block-end: 16px;
+  }
+}
+
+/* ===================== SLIDE 15 — GOALS AND SCHOOL ROLE (initiativeGoals) =====================
+   Static. Goals is the primary panel, the school role a smaller panel with a 3px emerald inline-start
+   accent. Two columns from 1200px; stacked below (goals first). Numbers come from list position only. */
+section[data-slide-id="slide-15"] .content-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  inline-size: 100%;
+  max-inline-size: 64rem;
+  margin-inline: auto;
+  align-items: start;
+}
+
+section[data-slide-id="slide-15"] .content-goals,
+section[data-slide-id="slide-15"] .content-role {
+  list-style: none;
+  margin: 0;
+  padding: clamp(1.25rem, 2vw, 2rem);
+  border: 1px solid var(--slide-card-border);
+  border-radius: var(--glass-radius);
+  background: var(--slide-card-fill);
+  backdrop-filter: blur(var(--slide-card-blur));
+  -webkit-backdrop-filter: blur(var(--slide-card-blur));
+  counter-reset: slide15-item;
+  display: grid;
+  gap: var(--space-4);
+}
+
+section[data-slide-id="slide-15"] .content-role {
+  border-inline-start: 3px solid var(--color-accent-on-dark);
+}
+
+section[data-slide-id="slide-15"] .content-goals > li,
+section[data-slide-id="slide-15"] .content-role > li {
+  position: relative;
+  counter-increment: slide15-item;
+  margin: 0;
+  padding-inline-start: 2.75rem;
+  color: var(--color-text);
+  line-height: 1.85;
+}
+
+section[data-slide-id="slide-15"] .content-goals > li::before,
+section[data-slide-id="slide-15"] .content-role > li::before {
+  content: counter(slide15-item);
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.25em;
+  inline-size: 1.9rem;
+  block-size: 1.9rem;
+  box-sizing: border-box;
+  border: 2px solid var(--color-accent-on-dark);
+  border-radius: 50%;
+  background: var(--color-bg, #061a13);
+  color: var(--color-accent-on-dark);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+@media (min-width: 1200px) {
+  section[data-slide-id="slide-15"] .content-columns {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+/* ===================== SLIDE 16 — TRUE / FALSE (trueFalseActivity) =====================
+   Scoped to slide 16 only. Shared renderer and .activity* rules (slide 8 too) are not changed.
+   Options are one segmented pill per row. Correct and incorrect rows carry a text mark plus a
+   4px inline-start bar, so colour is never the only signal. Ember text is lightened for contrast. */
+[data-slide-id="slide-16"] .activity__rows {
+  gap: var(--space-4);
+}
+
+[data-slide-id="slide-16"] .activity__row {
+  row-gap: var(--space-3);
+}
+
+[data-slide-id="slide-16"] .activity__options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: rgba(6, 26, 19, 0.55);
+  inline-size: 100%;
+}
+
+[data-slide-id="slide-16"] .activity__option {
+  display: flex;
+  min-inline-size: 0;
+}
+
+[data-slide-id="slide-16"] .activity__option label {
+  flex: 1 1 auto;
+  justify-content: center;
+  min-block-size: 44px;
+  padding-inline: var(--space-4);
+  border: 0;
+  background: transparent;
+  font-weight: 600;
+}
+
+[data-slide-id="slide-16"] .activity__option input:checked + label {
+  background: var(--color-accent);
+  color: #061A13;
+}
+
+[data-slide-id="slide-16"] .activity__option input:disabled:not(:checked) + label {
+  color: var(--color-text-muted);
+}
+
+[data-slide-id="slide-16"] .activity__row.is-correct {
+  background: linear-gradient(rgba(25, 200, 120, 0.12), rgba(25, 200, 120, 0.12)), var(--glass-fill-flat);
+  border-color: var(--color-accent);
+  border-inline-start: 4px solid var(--color-accent);
+}
+
+[data-slide-id="slide-16"] .activity__row.is-incorrect {
+  background: linear-gradient(rgba(154, 95, 36, 0.18), rgba(154, 95, 36, 0.18)), var(--glass-fill-flat);
+  border-color: var(--c-ember);
+  border-inline-start: 4px solid var(--c-ember);
+}
+
+[data-slide-id="slide-16"] .activity__mark--correct {
+  color: var(--color-accent-on-dark, #6EE7A8);
+}
+
+[data-slide-id="slide-16"] .activity__mark--incorrect {
+  color: #E9A56B;
+}
+
+[data-slide-id="slide-16"] .activity__reveal {
+  color: var(--color-text);
+}
+
+[data-slide-id="slide-16"] .activity__footer {
+  justify-content: space-between;
+}
+
+@media (min-width: 768px) {
+  [data-slide-id="slide-16"] .activity__row {
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 18rem);
+    grid-template-areas:
+      "legend options"
+      "mark mark"
+      "reveal reveal";
+    align-items: center;
+    column-gap: var(--space-6);
+    row-gap: var(--space-2);
+  }
+
+  [data-slide-id="slide-16"] .activity__legend {
+    grid-area: legend;
+    margin: 0;
+  }
+
+  [data-slide-id="slide-16"] .activity__options {
+    grid-area: options;
+  }
+
+  [data-slide-id="slide-16"] .activity__mark {
+    grid-area: mark;
+  }
+
+  [data-slide-id="slide-16"] .activity__reveal {
+    grid-area: reveal;
+  }
+}
+
+@media (max-width: 389px) {
+  [data-slide-id="slide-16"] .activity__option label {
+    padding-inline: var(--space-2);
+    font-size: 0.95em;
+  }
+}
+
+/* ===================== SLIDE 17 — CONCLUSION (conclusion) =====================
+   Scoped to slide 17. Four equal glass statement rows with a 3px emerald inline-start bar, then the
+   closing message as the strongest element: centred, display type, with an emerald rule above it. */
+[data-slide-id="slide-17"] > .slide__list[data-field="statements"] {
+  list-style: none;
+  display: grid;
+  gap: var(--space-4);
+  margin: 0 auto;
+  padding: 0;
+  inline-size: 100%;
+  max-inline-size: 48rem;
+}
+
+[data-slide-id="slide-17"] > .slide__list[data-field="statements"] > li {
+  margin: 0;
+  padding: var(--space-4) var(--space-6);
+  border: 1px solid var(--slide-card-border);
+  border-inline-start: 3px solid var(--color-accent-on-dark);
+  border-radius: var(--glass-radius);
+  background: var(--slide-card-fill);
+  backdrop-filter: blur(var(--slide-card-blur));
+  -webkit-backdrop-filter: blur(var(--slide-card-blur));
+  color: var(--color-text);
+  line-height: 1.85;
+}
+
+[data-slide-id="slide-17"] > .slide__closing {
+  position: relative;
+  margin: var(--space-10, 3.5rem) auto 0;
+  padding-block-start: var(--space-8, 2.5rem);
+  max-inline-size: 40rem;
+  text-align: center;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+[data-slide-id="slide-17"] > .slide__closing::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: 4.5rem;
+  block-size: 3px;
+  border-radius: 3px;
+  background: var(--color-accent-on-dark);
+}
+
+/* ===================== SLIDE 18 — THANK YOU (thanks) =====================
+   Scoped to slide 18. Centred title and emerald subtitle; the appreciation in one calm glass panel with
+   a 3px emerald inline-start bar; the question centred beneath; the closing message last, centred, with
+   an emerald rule above. The closing message is the largest, heaviest text on the slide. */
+[data-slide-id="slide-18"] > .slide__title {
+  text-align: center;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.25;
+}
+
+[data-slide-id="slide-18"] > .slide__subtitle {
+  text-align: center;
+  color: var(--color-accent-on-dark);
+  margin-block-start: var(--space-3);
+}
+
+[data-slide-id="slide-18"] > p[data-field="appreciation"] {
+  margin: var(--space-8) auto 0;
+  max-inline-size: 46rem;
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--slide-card-border);
+  border-inline-start: 3px solid var(--color-accent-on-dark);
+  border-radius: var(--glass-radius);
+  background: var(--slide-card-fill);
+  backdrop-filter: blur(var(--slide-card-blur));
+  -webkit-backdrop-filter: blur(var(--slide-card-blur));
+  color: var(--color-text);
+  line-height: 1.9;
+}
+
+[data-slide-id="slide-18"] > p[data-field="closingQuestion"] {
+  margin: var(--space-6) auto 0;
+  max-inline-size: 40rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+[data-slide-id="slide-18"] > p[data-field="closingMessage"] {
+  position: relative;
+  margin: var(--space-10, 3.5rem) auto 0;
+  padding-block-start: var(--space-8, 2.5rem);
+  max-inline-size: 42rem;
+  text-align: center;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+[data-slide-id="slide-18"] > p[data-field="closingMessage"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: 5rem;
+  block-size: 3px;
+  border-radius: 3px;
+  background: var(--color-accent-on-dark);
 }

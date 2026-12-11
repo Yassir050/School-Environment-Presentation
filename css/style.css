@@ -165,7 +165,6 @@ canvas {
   color: var(--text-primary);
 }
 
-
 /* 6. Slide Base */
 .slide {
   position: relative;
@@ -173,36 +172,18 @@ canvas {
   min-height: 100vh;
   padding: var(--page-padding);
   overflow: hidden;
-}
-
-/* Cinematic Dark Forest — Slides 2–18 */
-#stage > .slide:not(.cover) {
   background:
     radial-gradient(
-      ellipse 48% 42% at 78% 18%,
-      rgba(25, 200, 120, 0.16),
-      transparent 72%
-    ),
-    radial-gradient(
-      ellipse 55% 48% at 12% 88%,
-      rgba(8, 122, 69, 0.22),
-      transparent 72%
-    ),
-    radial-gradient(
-      ellipse 35% 35% at 48% 50%,
-      rgba(11, 48, 34, 0.38),
-      transparent 85%
+      ellipse at 15% 15%,
+      rgba(8, 122, 69, 0.20),
+      transparent 50%
     ),
     linear-gradient(
-      135deg,
-      #061A13 0%,
-      #0B3022 52%,
-      #061A13 100%
+      145deg,
+      var(--cover-deep),
+      var(--cover-forest)
     );
-
-  background-attachment: fixed;
 }
-
 
 /* 7. Typography */
 .t-display {

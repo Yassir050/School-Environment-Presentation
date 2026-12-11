@@ -5,50 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Page metadata -->
-  <meta
-    name="theme-color"
-    content="#061A13"
-  >
-  <meta
-    name="description"
-    content="عرض تعليمي حول البيئة والمحيط المدرسي وسبل حمايتهما، مع أنشطة تفاعلية لتعزيز الوعي البيئي."
-  >
-  <meta name="author" content="Yassir Boughaba">
-  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#061A13">
+  <meta name="description" content="البيئة والمحيط المدرسي وسبل حمايتهما">
 
-  <!-- Social sharing metadata -->
-  <meta
-    property="og:type"
-    content="website"
-  >
-  <meta
-    property="og:title"
-    content="البيئة والمحيط المدرسي وسبل حمايتهما"
-  >
-  <meta
-    property="og:description"
-    content="عرض تعليمي تفاعلي حول حماية البيئة والمحيط المدرسي."
-  >
-  <meta
-    property="og:locale"
-    content="ar_MA"
-  >
-
-  <!-- Browser title -->
   <title>البيئة والمحيط المدرسي وسبل حمايتهما</title>
 
-  <!-- Favicon -->
-  <link
-    rel="icon"
-    href="assets/icons/favicon.svg"
-    type="image/svg+xml"
-  >
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 
-  <!-- Performance: local font resources -->
-  <link rel="preconnect" href="css/">
-
-  <!-- Arabic typography -->
+  <!-- Arabic fonts -->
   <link rel="stylesheet" href="css/fonts.css">
 
   <!-- Design system -->
@@ -56,6 +20,7 @@
   <link rel="stylesheet" href="css/typography.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/app.css">
+
 </head>
 
 <body
@@ -63,30 +28,16 @@
   data-error-text="حدث خطأ أثناء تشغيل العرض."
 >
 
-  <!-- Accessibility: skip navigation -->
   <a class="skip-link" href="#main">
     تجاوز إلى المحتوى
   </a>
 
-  <!-- Main application -->
-  <main
-    id="main"
-    class="app-main"
-    tabindex="-1"
-  >
+  <!-- Application -->
+  <main id="main" class="app-main" tabindex="-1">
 
-    <!-- Application status: loading and errors -->
-    <section
-      id="app-status"
-      class="app-status"
-      role="status"
-      aria-live="polite"
-      hidden
-    >
-      <p
-        id="app-status-text"
-        class="t-body"
-      ></p>
+    <!-- Loading / Error -->
+    <div id="app-status" class="app-status" role="status" hidden>
+      <p id="app-status-text" class="t-body"></p>
 
       <button
         id="retry-btn"
@@ -96,29 +47,20 @@
       >
         حاول مرة أخرى
       </button>
-    </section>
+    </div>
 
-    <!-- Dynamic presentation stage -->
-    <div
-      id="stage"
-      class="stage"
-      aria-label="محتوى العرض التقديمي"
-      hidden
-    ></div>
+    <!-- Slides -->
+    <div id="stage" class="stage" hidden></div>
 
   </main>
 
-  <!-- Slide navigation -->
-  <nav
-    class="app-nav"
-    aria-label="التنقل بين الشرائح"
-  >
+  <!-- Navigation -->
+  <nav class="app-nav" aria-label="التنقل بين الشرائح">
 
     <button
       id="prev-btn"
       class="btn btn--secondary"
       type="button"
-      aria-label="الانتقال إلى الشريحة السابقة"
       hidden
     >
       الشريحة السابقة
@@ -128,7 +70,6 @@
       id="first-btn"
       class="btn btn--secondary"
       type="button"
-      aria-label="العودة إلى الشريحة الأولى"
       hidden
     >
       البداية
@@ -138,14 +79,12 @@
       id="counter"
       class="app-nav__counter t-ui"
       aria-live="off"
-      aria-label="رقم الشريحة الحالية"
     ></p>
 
     <button
       id="next-btn"
       class="btn btn--primary"
       type="button"
-      aria-label="الانتقال إلى الشريحة التالية"
     >
       الشريحة التالية
     </button>
@@ -154,7 +93,6 @@
       id="last-btn"
       class="btn btn--primary"
       type="button"
-      aria-label="الانتقال إلى الشريحة الأخيرة"
       hidden
     >
       النهاية
@@ -167,14 +105,10 @@
     id="live"
     class="visually-hidden"
     aria-live="polite"
-    aria-atomic="true"
   ></p>
 
-  <!-- Application entry point -->
-  <script
-    type="module"
-    src="js/main.js"
-  ></script>
+  <!-- Application entry -->
+  <script type="module" src="js/main.js"></script>
 
 </body>
 </html>

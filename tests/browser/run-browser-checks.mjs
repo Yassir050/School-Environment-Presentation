@@ -483,7 +483,11 @@ async function main() {
         if (r.width === 0 || r.height === 0) { problems.push(`zero size: ${label}`); continue; }
         if (clippedBy(el, r)) problems.push(`clipped: ${label}`);
       }
-      const images = [...stage.querySelectorAll('img')];
+      // Images inside a hidden ancestor (e.g. the Slide 14 phone scene, hidden by design) are not checked.
+      const images = [...stage.querySelectorAll('img')].filter((img) => {
+        for (let e = img; e; e = e.parentElement) if (getComputedStyle(e).display === 'none') return false;
+        return true;
+      });
       for (const img of images) {
         const r = img.getBoundingClientRect();
         if (!img.complete || img.naturalWidth === 0) problems.push(`image not loaded: ${img.getAttribute('src')}`);

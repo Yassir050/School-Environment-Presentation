@@ -94,6 +94,7 @@ export const RENDERABLE_PATHS = Object.freeze({
   'problem': 'slide-view:text',
   'solution': 'slide-view:text',
   'safetyNote': 'slide-view:text',
+  'sourceNote': 'slide-view:text',
   'appreciation': 'slide-view:text',
   'closingMessage': 'slide-view:text',
   'closingQuestion': 'slide-view:text',
