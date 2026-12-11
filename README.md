@@ -1,4 +1,11 @@
-# 🌍 School Environment
+<h1>
+  <img src="assets/img/school-environment-logo.svg"
+       width="46"
+       height="46"
+       alt="School Environment Logo"
+       style="vertical-align: middle;">
+  School Environment
+</h1>
 ### An Interactive Environmental Awareness Presentation
 
 <p align="center">
